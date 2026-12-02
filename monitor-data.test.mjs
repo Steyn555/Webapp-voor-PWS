@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { PROVINCES, getNationalSummary } from './nl-map-data.js';
 import {
   HISTORY_DAYS,
@@ -13,6 +14,11 @@ import {
   getForecast,
   SCENARIOS,
   HORIZONS,
+  PREDICTION_HORIZONS,
+  mapPredictionProvinceNameToId,
+  getPredictionProvinceName,
+  fmtIsoDate,
+  buildHistoricalPredictionView,
 } from './monitor-data.js';
 
 test('elke regio heeft een reeks van 120 dagen die deterministisch is', () => {
@@ -134,4 +140,41 @@ test('scenario’s en vooruitblikken zijn compleet gedefinieerd', () => {
   assert.deepEqual(SCENARIOS.map((s) => s.id), ['trend', 'maatregelen', 'variant']);
   assert.deepEqual(HORIZONS.map((h) => h.days), [7, 14, 28]);
   assert.ok(SCENARIOS.every((s) => s.label && s.uitleg));
+});
+
+test('historische predictions.json bevat geldige RIVM-voorspellingen voor alle 4 termijnen en 12 provincies', () => {
+  const predictions = JSON.parse(fs.readFileSync(new URL('./data/predictions.json', import.meta.url), 'utf8'));
+
+  assert.equal(predictions.historical_demo, true);
+  assert.equal(predictions.historical_data_from, '2020-02-28');
+  assert.equal(predictions.historical_data_until, '2023-03-31');
+  assert.deepEqual(predictions.forecast_horizons, [7, 14, 21, 28]);
+  assert.equal(predictions.provinces.length, 12);
+  assert.ok(predictions.disclaimer.includes('31 maart 2023'));
+
+  assert.deepEqual(PREDICTION_HORIZONS.map((h) => h.days), [7, 14, 21, 28]);
+  assert.equal(mapPredictionProvinceNameToId('Fryslân'), 'friesland');
+  assert.equal(mapPredictionProvinceNameToId('Friesland'), 'friesland');
+  assert.equal(getPredictionProvinceName('friesland'), 'Fryslân');
+  assert.equal(fmtIsoDate('2023-04-01', true), '1 apr 2023');
+
+  for (const h of [7, 14, 21, 28]) {
+    const nlView = buildHistoricalPredictionView(predictions, NATIONAL_ID, h, 0);
+    assert.ok(nlView);
+    assert.equal(nlView.points.length, h);
+    assert.equal(nlView.selectedDayIndex, 0);
+    assert.equal(nlView.firstPoint.date, '2023-04-01');
+    assert.ok(nlView.metrics.nationalMAE > 0 && nlView.metrics.nationalRMSE > 0);
+    assert.ok(nlView.points.every((pt) => pt.value >= 0 && pt.low >= 0 && pt.high >= pt.value));
+    assert.equal(Object.keys(nlView.points[0].provinceValuesById).length, 12);
+
+    for (const p of PROVINCES) {
+      const pView = buildHistoricalPredictionView(predictions, p.id, h);
+      assert.ok(pView, 'view voor ' + p.id);
+      assert.equal(pView.points.length, h);
+      assert.equal(pView.selectedDayIndex, h - 1);
+      assert.ok(pView.metrics.regionalMAE > 0 && pView.metrics.regionalRMSE > 0);
+      assert.ok(pView.points.every((pt) => pt.value >= 0 && pt.low >= 0 && pt.high >= pt.value));
+    }
+  }
 });

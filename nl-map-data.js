@@ -43,6 +43,42 @@ export const LAYER_STYLES = {
   },
 };
 
+export const FORECAST_STYLE = {
+  unit: 'voorspelling / dag (hist. model)',
+  levels: ['laag', 'matig', 'hoog', 'zeerhoog'],
+  colors: {
+    laag: '#fef08a',
+    matig: '#fdba74',
+    hoog: '#f97316',
+    zeerhoog: '#b91c1c',
+  },
+  names: {
+    laag: 'Weinig',
+    matig: 'Laag\u2013gem.',
+    hoog: 'Gemiddeld',
+    zeerhoog: 'Veel',
+  },
+  labels: {
+    laag: '0 \u2013 4',
+    matig: '5 \u2013 14',
+    hoog: '15 \u2013 29',
+    zeerhoog: '\u2265 30',
+  },
+};
+
+export function getForecastProvinceMetric(rawValue) {
+  const value = Math.max(0, Math.round(Number(rawValue || 0)));
+  const level =
+    value >= 30 ? 'zeerhoog' : value >= 15 ? 'hoog' : value >= 5 ? 'matig' : 'laag';
+  return {
+    value,
+    formatted: `${value} /dag`,
+    intensity: Math.min(1, value / 55),
+    level,
+    color: FORECAST_STYLE.colors[level],
+  };
+}
+
 export const PROVINCES = [
   {
     id: 'groningen',

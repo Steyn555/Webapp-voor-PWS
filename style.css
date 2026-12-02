@@ -1624,6 +1624,449 @@ body {
   margin: 8px 2px 12px;
 }
 
+.vsp-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.vsp-controls .pillgroup.breed {
+  margin: 0;
+}
+
+.vsp-regio-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vsp-regio-row .filter-select {
+  flex: 1;
+  min-width: 0;
+}
+
+.vsp-map-btn {
+  min-height: 42px;
+  padding: 8px 13px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.vsp-map-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.vsp-daybar {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.vsp-daybar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--mute);
+}
+
+.vsp-day-badge {
+  color: var(--besmet);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.vsp-daybar input[type="range"] {
+  width: 100%;
+  margin: 2px 0 0;
+}
+
+.vsp-meta-box {
+  margin-bottom: 14px;
+}
+
+.vsp-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.vsp-meta-item {
+  padding: 9px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.vsp-meta-item dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--mute);
+  margin: 0 0 2px;
+}
+
+.vsp-meta-item dd {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.vsp-meta-note {
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--mute);
+}
+
+.vsp-daily-table th {
+  cursor: default;
+  text-align: right;
+}
+
+.vsp-daily-table th:first-child,
+.vsp-daily-table th:nth-child(2) {
+  text-align: left;
+}
+
+.vsp-daily-table th::after {
+  content: none;
+}
+
+.vsp-daily-table td {
+  text-align: right;
+}
+
+.vsp-daily-table td:first-child,
+.vsp-daily-table td:nth-child(2) {
+  text-align: left;
+}
+
+.vsp-daily-table tbody tr {
+  cursor: pointer;
+}
+
+.vsp-daily-table tbody tr:hover td {
+  background: var(--bg);
+}
+
+.vsp-daily-table tbody tr.is-selected td {
+  background: rgba(228, 87, 46, 0.12);
+  font-weight: 800;
+}
+
+/* ---------- Kaartmodus & voorspellingsdock ---------- */
+.map-layer-pill[hidden],
+.map-forecast-pill[hidden],
+.map-pws-info[hidden],
+.map-dock-forecast[hidden],
+.map-dock-error[hidden],
+.map-dock-reset[hidden] {
+  display: none !important;
+}
+
+.app[data-map-layer="voorspelling"] .nl-province-shape {
+  stroke: rgba(15, 23, 42, 0.65);
+  stroke-width: 0.95;
+}
+
+.app[data-map-layer="voorspelling"] .nl-province.is-selected .nl-province-shape {
+  stroke: #ffe44d;
+  stroke-width: 2.6;
+}
+
+.map-forecast-pill {
+  position: absolute;
+  left: 14px;
+  bottom: 28px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 2px 6px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0e1a36;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 8, 48, 0.28);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.map-forecast-pill button {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(14, 36, 148, 0.08);
+  color: #0e1a36;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.map-forecast-pill button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.map-forecast-pill span {
+  padding: 0 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-stage.is-fullscreen .map-forecast-pill {
+  left: 18px;
+  bottom: 18px;
+}
+
+.map-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0 6px;
+}
+
+.map-dock-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-dock-top .pillgroup.breed {
+  margin: 0;
+  flex: 1;
+}
+
+.map-info-btn {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  font-weight: 800;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.map-info-btn[aria-expanded="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.map-pws-info {
+  padding: 12px 13px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--vaccin);
+  border-radius: 12px;
+  font-size: 0.79rem;
+  line-height: 1.48;
+}
+
+.map-pws-info h3 {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  color: var(--vaccin);
+}
+
+.map-pws-info p {
+  margin: 0 0 7px;
+}
+
+.map-pws-info p:last-child {
+  margin-bottom: 0;
+}
+
+.map-pws-info ul {
+  margin: 0 0 7px;
+  padding-left: 18px;
+}
+
+.map-pws-info li {
+  margin-bottom: 4px;
+}
+
+.map-dock-forecast {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-dock-warn {
+  padding: 9px 11px;
+  background: var(--panel);
+  border: 1px solid var(--besmet);
+  border-radius: 10px;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.map-dock-error {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--besmet);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  color: var(--besmet);
+}
+
+#map-dock-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#map-dock-horizon {
+  margin: 0;
+}
+
+.map-dock-daterow {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  gap: 6px;
+  align-items: center;
+}
+
+.map-dock-daterow button {
+  min-height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-dock-daterow button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.map-dock-daterow select {
+  min-height: 40px;
+  width: 100%;
+  padding: 6px 28px 6px 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%),
+    linear-gradient(135deg, var(--mute) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 54%, calc(100% - 9px) 54%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.map-dock-card {
+  margin: 0;
+  padding: 12px;
+}
+
+.map-dock-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.map-dock-card-head h2 {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.map-dock-reset {
+  flex: none;
+  min-height: 30px;
+  padding: 4px 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-dock-kpi {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px 0 8px;
+  flex-wrap: wrap;
+}
+
+.map-dock-kpi-val {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--besmet);
+  font-variant-numeric: tabular-nums;
+}
+
+.map-dock-kpi-label {
+  font-size: 0.75rem;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+#map-dock-chart {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+  border-radius: 10px;
+  touch-action: pan-y;
+}
+
+.map-dock-hint {
+  margin: 8px 0 0;
+}
+
+
 /* ---------- Minder beweging ---------- */
 @media (prefers-reduced-motion: reduce) {
   .barfill {

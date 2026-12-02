@@ -4,11 +4,13 @@ import {
   PROVINCES,
   LAYERS,
   LAYER_STYLES,
+  FORECAST_STYLE,
   PROJECTION,
   projectLngLat,
   GEOJSON_FALLBACK_PATHS,
   getProvinceById,
   getProvinceMetric,
+  getForecastProvinceMetric,
   getNationalSummary,
   getRadarBlobs,
 } from './nl-map-data.js';
@@ -24,7 +26,13 @@ import {
   const regionNameEl = document.getElementById('map-region-name');
   const topMetricEl = document.getElementById('map-top-metric');
   const layerSelect = document.getElementById('map-layer');
+  const layerPill = layerSelect ? layerSelect.closest('.map-layer-pill') : null;
+  const forecastPill = document.getElementById('map-forecast-pill');
+  const forecastPrevBtn = document.getElementById('map-forecast-prev');
+  const forecastNextBtn = document.getElementById('map-forecast-next');
+  const forecastDateText = document.getElementById('map-forecast-date-text');
   const legendEl = document.getElementById('map-legend');
+  const dayLabelEl = document.getElementById('map-day-label');
   const sheetToggle = document.getElementById('sheet-toggle');
   const appbar = document.getElementById('appbar');
 
@@ -49,6 +57,7 @@ import {
     layerId: 'besmettingen',
     sheetFull: false,
     isFullscreen: false,
+    forecastOverlay: null,
   };
 
   // Zoom/pan-staat, gebaseerd op het SVG-viewBox
@@ -185,6 +194,23 @@ import {
     }
   });
 
+  // Synchronisatie vanuit de Voorspelling-pagina (historische modeldemonstratie)
+  document.addEventListener('voorspelling-kaart', (e) => {
+    const detail = e.detail;
+    if (detail && detail.active && detail.valuesByProvinceId) {
+      state.forecastOverlay = detail;
+    } else {
+      state.forecastOverlay = null;
+    }
+    updateUI();
+  });
+
+  document.addEventListener('voorspelling-toon-kaart', () => {
+    if (typeof setSheetFull === 'function') {
+      setSheetFull(false);
+    }
+  });
+
   /* ============================================================
    * GeoJSON inladen (echte geografische data)
    * ============================================================ */
@@ -284,14 +310,23 @@ import {
   /* ============================================================
    * UI updaten (selectie, kleuren, legenda, radar)
    * ============================================================ */
+  function getForecastMetricForProvince(provinceId) {
+    const overlay = state.forecastOverlay;
+    const rawVal = overlay && overlay.valuesByProvinceId ? overlay.valuesByProvinceId[provinceId] : 0;
+    return getForecastProvinceMetric(rawVal);
+  }
+
   function getProvinceTint(metric, layerId) {
-    const stijl = LAYER_STYLES[layerId] || LAYER_STYLES.besmettingen;
+    const stijl = state.forecastOverlay
+      ? FORECAST_STYLE
+      : (LAYER_STYLES[layerId] || LAYER_STYLES.besmettingen);
     if (!metric) return stijl.colors.laag;
     return stijl.colors[metric.level] || stijl.colors.laag;
   }
 
   function updateUI() {
     const selected = getProvinceById(state.selectedProvinceId);
+    const isForecast = Boolean(state.forecastOverlay && state.forecastOverlay.active);
 
     document.dispatchEvent(
       new CustomEvent('kaart-regio', {
@@ -299,14 +334,41 @@ import {
       })
     );
 
+    if (dayLabelEl) {
+      dayLabelEl.textContent = isForecast && state.forecastOverlay.dateLabel
+        ? state.forecastOverlay.dateLabel
+        : 'Nu';
+    }
+
+    if (layerPill) layerPill.hidden = isForecast;
+    if (forecastPill) forecastPill.hidden = !isForecast;
+    if (isForecast && forecastDateText) {
+      forecastDateText.textContent = state.forecastOverlay.shortDateLabel || state.forecastOverlay.dateLabel || '';
+    }
+    if (forecastPrevBtn) {
+      forecastPrevBtn.disabled = !isForecast || state.forecastOverlay.dayIndex <= 0;
+    }
+    if (forecastNextBtn) {
+      forecastNextBtn.disabled =
+        !isForecast ||
+        state.forecastOverlay.dayIndex >= (state.forecastOverlay.horizonDays || 1) - 1;
+    }
+
     if (selected) {
-      const metric = getProvinceMetric(selected.id, state.layerId);
+      const metric = isForecast
+        ? getForecastMetricForProvince(selected.id)
+        : getProvinceMetric(selected.id, state.layerId);
       regionNameEl.textContent = `${selected.name} · ${selected.city}`;
       topMetricEl.textContent = metric.formatted;
       regionBtn.setAttribute(
         'aria-label',
         `Geselecteerde regio: ${selected.name}. Klik om heel Nederland te tonen.`
       );
+    } else if (isForecast) {
+      const natTotal = Math.max(0, Math.round(Number(state.forecastOverlay.nationalTotal || 0)));
+      regionNameEl.textContent = 'Nederland';
+      topMetricEl.textContent = `${natTotal} /dag`;
+      regionBtn.setAttribute('aria-label', 'Regio: Nederland (historische modelvoorspelling)');
     } else {
       const national = getNationalSummary(state.layerId);
       regionNameEl.textContent = national.label;
@@ -316,7 +378,9 @@ import {
 
     for (const province of PROVINCES) {
       const el = provinceElements.get(province.id);
-      const metric = getProvinceMetric(province.id, state.layerId);
+      const metric = isForecast
+        ? getForecastMetricForProvince(province.id)
+        : getProvinceMetric(province.id, state.layerId);
       const isSelected = province.id === state.selectedProvinceId;
 
       el.classList.toggle('is-selected', isSelected);
@@ -336,7 +400,7 @@ import {
 
     if (app) {
       app.dataset.mapRegion = selected ? selected.id : 'nederland';
-      app.dataset.mapLayer = state.layerId;
+      app.dataset.mapLayer = isForecast ? 'voorspelling' : state.layerId;
     }
 
     renderLegenda();
@@ -346,8 +410,11 @@ import {
   /* ---------- Legenda ---------- */
   function renderLegenda() {
     if (!legendEl) return;
-    const stijl = LAYER_STYLES[state.layerId] || LAYER_STYLES.besmettingen;
-    const niveaus = ['laag', 'matig', 'hoog'];
+    const isForecast = Boolean(state.forecastOverlay && state.forecastOverlay.active);
+    const stijl = isForecast
+      ? FORECAST_STYLE
+      : (LAYER_STYLES[state.layerId] || LAYER_STYLES.besmettingen);
+    const niveaus = isForecast ? FORECAST_STYLE.levels : ['laag', 'matig', 'hoog'];
 
     legendEl.innerHTML = '';
     const header = document.createElement('span');
@@ -364,7 +431,10 @@ import {
       swatch.style.background = stijl.colors[niveau];
 
       const naam = document.createElement('b');
-      naam.textContent = niveau.charAt(0).toUpperCase() + niveau.slice(1);
+      naam.textContent =
+        isForecast && FORECAST_STYLE.names && FORECAST_STYLE.names[niveau]
+          ? FORECAST_STYLE.names[niveau]
+          : niveau.charAt(0).toUpperCase() + niveau.slice(1);
 
       const bereik = document.createElement('em');
       bereik.textContent = stijl.labels[niveau];
@@ -377,7 +447,7 @@ import {
 
     const demoTag = document.createElement('span');
     demoTag.className = 'map-legend-demo';
-    demoTag.textContent = 'demo-data';
+    demoTag.textContent = isForecast ? 'hist. model t/m mrt 2023' : 'demo-data';
     legendEl.appendChild(demoTag);
   }
 
@@ -410,7 +480,19 @@ import {
     ctx.translate(offsetX, offsetY);
     ctx.scale(scale, scale);
 
-    const blobs = getRadarBlobs(state.layerId);
+    const isForecast = Boolean(state.forecastOverlay && state.forecastOverlay.active);
+    const blobs = isForecast
+      ? PROVINCES.map((province) => {
+          const m = getForecastMetricForProvince(province.id);
+          return {
+            id: province.id,
+            x: province.marker.x,
+            y: province.marker.y,
+            radius: 16 + m.intensity * 26,
+            intensity: m.intensity,
+          };
+        })
+      : getRadarBlobs(state.layerId);
 
     for (const blob of blobs) {
       const grad = ctx.createRadialGradient(
@@ -418,7 +500,11 @@ import {
         blob.x, blob.y, blob.radius
       );
 
-      if (state.layerId === 'vaccin') {
+      if (isForecast) {
+        grad.addColorStop(0, `rgba(228, 87, 46, ${0.52 * blob.intensity})`);
+        grad.addColorStop(0.55, `rgba(233, 180, 76, ${0.30 * blob.intensity})`);
+        grad.addColorStop(1, 'rgba(233, 180, 76, 0)');
+      } else if (state.layerId === 'vaccin') {
         grad.addColorStop(0, `rgba(165, 139, 240, ${0.42 * blob.intensity})`);
         grad.addColorStop(0.55, `rgba(123, 97, 201, ${0.24 * blob.intensity})`);
         grad.addColorStop(1, 'rgba(123, 97, 201, 0)');
@@ -704,7 +790,22 @@ import {
   if (layerSelect) {
     layerSelect.addEventListener('change', () => {
       state.layerId = layerSelect.value;
+      state.forecastOverlay = null;
       updateUI();
+    });
+  }
+
+  if (forecastPrevBtn) {
+    forecastPrevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.dispatchEvent(new CustomEvent('kaart-voorspelling-dag-stap', { detail: { delta: -1 } }));
+    });
+  }
+
+  if (forecastNextBtn) {
+    forecastNextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.dispatchEvent(new CustomEvent('kaart-voorspelling-dag-stap', { detail: { delta: 1 } }));
     });
   }
 

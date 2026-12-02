@@ -14,9 +14,10 @@ import {
   getProvinceRows,
   getAgeDistribution,
   AGE_GROUPS,
-  getForecast,
-  SCENARIOS,
-  HORIZONS,
+  PREDICTION_HORIZONS,
+  loadPredictions,
+  buildHistoricalPredictionView,
+  fmtIsoDate,
   dayDate,
   fmtDate,
   fmtInt,
@@ -38,11 +39,16 @@ import {
     regio: NATIONAL_ID,
     dagen: 30,
     metric: 'besmettingen',
-    scenario: 'trend',
     horizon: 7,
+    forecastDayIndex: null,
+    mapMode: 'historisch',
     pagina: 'p-menu',
     tabelSort: { key: 'cases7', dir: 'desc' },
   };
+
+  let predictionsData = null;
+  let predictionsError = null;
+  let predictionsLoading = false;
 
   /* ---------- Iconen (inline, Lucide-stijl) ---------- */
   const ICON = {
@@ -353,6 +359,7 @@ import {
 
   const dashChart = $('dash-chart') ? createLineChart($('dash-chart')) : null;
   const vspChart = $('vsp-chart') ? createLineChart($('vsp-chart')) : null;
+  const mapDockChart = $('map-dock-chart') ? createLineChart($('map-dock-chart')) : null;
 
   /* ============================================================
    * Regio-selecties en synchronisatie met de kaart
@@ -727,141 +734,433 @@ import {
   }
 
   /* ============================================================
-   * Voorspelling
+   * Voorspelling (historische modeldemonstratie o.b.v. RIVM t/m 31 mrt 2023)
    * ============================================================ */
-  function renderPrediction() {
-    const uitleg = $('vsp-scenario-uitleg');
-    const scenario = SCENARIOS.find((s) => s.id === state.scenario) || SCENARIOS[0];
-    const horizonLabel =
-      (HORIZONS.find((h) => h.days === state.horizon) || HORIZONS[0]).label;
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-    if (uitleg) uitleg.textContent = scenario.uitleg;
-
-    const f = getForecast(state.regio, state.scenario, state.horizon);
-    if (!f) return;
-
-    /* Grafiek: geschiedenis (30 dagen) + voorspelling + band */
-    if (vspChart) {
-      const s = getSeries(state.regio);
-      const histDagen = 30;
-      const start = HISTORY_DAYS - histDagen;
-      const n = histDagen + f.horizonDays;
-
-      const labels = [];
-      const historie = new Array(n).fill(null);
-      const voorspeld = new Array(n).fill(null);
-      const laag = new Array(n).fill(null);
-      const hoog = new Array(n).fill(null);
-
-      for (let t = start; t < HISTORY_DAYS; t++) {
-        let som = 0;
-        let tel = 0;
-        for (let k = Math.max(0, t - 6); k <= t; k++) {
-          som += s.cases[k];
-          tel++;
+  function ensurePredictionsLoaded() {
+    if (predictionsData || predictionsLoading) return;
+    predictionsLoading = true;
+    predictionsError = null;
+    loadPredictions()
+      .then((data) => {
+        predictionsData = data;
+        predictionsLoading = false;
+        predictionsError = null;
+        if (state.pagina === 'p-voorspelling') {
+          renderPrediction();
+        } else if (state.pagina === 'p-menu') {
+          renderMapDock();
         }
-        historie[t - start] = som / tel;
-        labels.push(fmtDate(dayDate(t)));
-      }
-      const nu = new Date();
-      for (let i = 1; i <= f.horizonDays; i++) {
-        const p = f.punten[i - 1];
-        voorspeld[histDagen - 1 + i] = p.waarde;
-        laag[histDagen - 1 + i] = p.laag;
-        hoog[histDagen - 1 + i] = p.hoog;
-        const d = new Date(nu.getTime() + i * 86400000);
-        labels.push(fmtDate(d));
-      }
+      })
+      .catch((err) => {
+        predictionsLoading = false;
+        predictionsError = err && err.message ? err.message : 'Laden van voorspellingsdata mislukt.';
+        if (state.pagina === 'p-voorspelling') {
+          renderPrediction();
+        } else if (state.pagina === 'p-menu') {
+          renderMapDock();
+        }
+      });
+  }
 
-      vspChart.zet({
+  function isForecastMapActive() {
+    return (
+      state.pagina === 'p-voorspelling' ||
+      (state.pagina === 'p-menu' && state.mapMode === 'voorspelling')
+    );
+  }
+
+  function syncHorizonPills() {
+    for (const groep of [$('map-dock-horizon'), $('vsp-horizon')]) {
+      if (!groep) continue;
+      const actief = groep.querySelector(`button[data-days="${state.horizon}"]`);
+      if (actief) zetPilGroep(groep, actief);
+    }
+  }
+
+  function syncPredictionMap(view) {
+    if (!view || !isForecastMapActive()) {
+      document.dispatchEvent(
+        new CustomEvent('voorspelling-kaart', { detail: { active: false } })
+      );
+      return;
+    }
+    document.dispatchEvent(
+      new CustomEvent('voorspelling-kaart', {
+        detail: {
+          active: true,
+          dateLabel: `${view.selectedPoint.fullDate} (hist.)`,
+          shortDateLabel: view.selectedPoint.shortDate,
+          dayIndex: view.selectedDayIndex,
+          horizonDays: view.horizonDays,
+          valuesByProvinceId: view.selectedPoint.provinceValuesById,
+          nationalTotal: view.selectedPoint.nationalTotal,
+        },
+      })
+    );
+  }
+
+  function renderMapDock() {
+    const modeSwitch = $('map-mode-switch');
+    if (modeSwitch) {
+      const actief = modeSwitch.querySelector(`button[data-mode="${state.mapMode}"]`);
+      if (actief) zetPilGroep(modeSwitch, actief);
+    }
+
+    const forecastPanel = $('map-dock-forecast');
+    const errorEl = $('map-dock-error');
+    const controlsEl = $('map-dock-controls');
+    if (!forecastPanel) return;
+
+    const toonVoorspelling = state.mapMode === 'voorspelling';
+    forecastPanel.hidden = !toonVoorspelling;
+
+    if (!toonVoorspelling) {
+      if (state.pagina === 'p-menu') syncPredictionMap(null);
+      return;
+    }
+
+    if (predictionsError) {
+      if (errorEl) {
+        errorEl.hidden = false;
+        errorEl.textContent =
+          'Voorspellingsgegevens (data/predictions.json) konden niet worden geladen: ' +
+          predictionsError +
+          ' De historische kaartweergave blijft beschikbaar.';
+      }
+      if (controlsEl) controlsEl.hidden = true;
+      syncPredictionMap(null);
+      return;
+    }
+
+    if (!predictionsData) {
+      if (errorEl) {
+        errorEl.hidden = false;
+        errorEl.textContent = 'Historische modelvoorspellingen laden…';
+      }
+      if (controlsEl) controlsEl.hidden = true;
+      ensurePredictionsLoaded();
+      return;
+    }
+
+    const view = buildHistoricalPredictionView(
+      predictionsData,
+      state.regio,
+      state.horizon,
+      state.forecastDayIndex
+    );
+    if (!view) {
+      if (errorEl) {
+        errorEl.hidden = false;
+        errorEl.textContent = 'Geen geldige voorspellingsreeks gevonden in predictions.json.';
+      }
+      if (controlsEl) controlsEl.hidden = true;
+      syncPredictionMap(null);
+      return;
+    }
+
+    state.forecastDayIndex = view.selectedDayIndex;
+    if (errorEl) errorEl.hidden = true;
+    if (controlsEl) controlsEl.hidden = false;
+    syncHorizonPills();
+
+    const dateSelect = $('map-dock-date');
+    if (dateSelect) {
+      dateSelect.innerHTML = '';
+      for (const pt of view.points) {
+        const opt = document.createElement('option');
+        opt.value = String(pt.index);
+        opt.textContent = `${pt.fullDate} (dag ${pt.index + 1})`;
+        dateSelect.appendChild(opt);
+      }
+      dateSelect.value = String(view.selectedDayIndex);
+    }
+
+    const prevBtn = $('map-dock-prev');
+    const nextBtn = $('map-dock-next');
+    if (prevBtn) prevBtn.disabled = view.selectedDayIndex <= 0;
+    if (nextBtn) nextBtn.disabled = view.selectedDayIndex >= view.points.length - 1;
+
+    const regionEl = $('map-dock-region');
+    const metaEl = $('map-dock-meta');
+    const resetBtn = $('map-dock-reset');
+    const valueEl = $('map-dock-value');
+    const unitEl = $('map-dock-unit');
+    const hintEl = $('map-dock-hint');
+
+    if (regionEl) {
+      regionEl.textContent = view.isNational ? 'Nederland' : view.regionName;
+    }
+    if (metaEl) {
+      metaEl.textContent =
+        `Periode: ${view.horizonDays} dagen (${view.firstPoint.shortDate} t/m ${view.lastPoint.shortDate}) · datum: ${view.selectedPoint.fullDate}`;
+    }
+    if (resetBtn) {
+      resetBtn.hidden = view.isNational;
+    }
+    if (valueEl) {
+      valueEl.textContent = fmtInt(view.selectedPoint.value);
+    }
+    if (unitEl) {
+      unitEl.textContent =
+        `voorspelde gemelde positieve tests op ${view.selectedPoint.fullDate} (emp. validatie-MAE ±${fmt1(view.selectedPoint.maeMargin)})`;
+    }
+    if (hintEl) {
+      hintEl.textContent = view.isNational
+        ? 'Tik op een provincie op de kaart om het voorspellingsverloop voor die provincie te bekijken.'
+        : `Bron: ${view.model} · voorspelling t/m ${view.lastPoint.fullDate} · klik nogmaals op ${view.regionName} of op 'Heel Nederland' voor het landelijke totaal.`;
+    }
+
+    if (mapDockChart) {
+      const labels = view.points.map((p) => p.shortDate);
+      const waarden = view.points.map((p) => p.value);
+      const laag = view.points.map((p) => p.low);
+      const hoog = view.points.map((p) => p.high);
+
+      mapDockChart.zet({
         labels,
-        series: [
-          { values: historie, kleur: cssKleur('--accent'), fill: true },
-          { values: voorspeld, kleur: cssKleur('--besmet'), gestippeld: true },
-        ],
+        series: [{ values: waarden, kleur: cssKleur('--besmet'), fill: true }],
         band: { low: laag, high: hoog, kleur: cssKleur('--besmet') },
-        scheiding: { index: histDagen - 1, label: 'vandaag' },
+        scheiding: {
+          index: view.selectedDayIndex,
+          label: `dag ${view.selectedDayIndex + 1}`,
+        },
         fmtY: (v) => (v >= 10 ? fmtInt(v) : fmt1(v)),
         tooltip: (i) => {
-          const regels = [labels[i]];
-          if (historie[i] != null) {
-            regels.push('gehad: ' + fmt1(historie[i]) + ' per 100.000');
-          }
-          if (voorspeld[i] != null) {
-            regels.push('verwacht: ' + fmt1(voorspeld[i]) + ' (marge ' + fmt1(laag[i]) + ' \u2013 ' + fmt1(hoog[i]) + ')');
-          }
-          return regels;
+          const pt = view.points[i];
+          return [
+            `${pt.fullDate} · ${view.regionName}`,
+            `Voorspeld: ${fmtInt(pt.value)} / dag`,
+            `Emp. validatie-MAE: ±${fmt1(pt.maeMargin)}`,
+          ];
         },
       });
     }
 
-    /* Kaarten met kerncijfers */
+    syncPredictionMap(view);
+  }
+
+  function renderPrediction() {
+    const statusEl = $('vsp-status');
+
+    if (predictionsError) {
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent = 'Voorspellingsgegevens konden niet worden geladen: ' + predictionsError;
+      }
+      syncPredictionMap(null);
+      return;
+    }
+
+    if (!predictionsData) {
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent = 'Historische modelvoorspellingen laden…';
+      }
+      ensurePredictionsLoaded();
+      return;
+    }
+
+    if (statusEl) statusEl.hidden = true;
+
+    const view = buildHistoricalPredictionView(
+      predictionsData,
+      state.regio,
+      state.horizon,
+      state.forecastDayIndex
+    );
+    if (!view) return;
+
+    state.forecastDayIndex = view.selectedDayIndex;
+
+    const horizonEntry = PREDICTION_HORIZONS.find((h) => h.days === view.horizonDays) || PREDICTION_HORIZONS[0];
+    const horizonLabel = horizonEntry.label;
+
+    const disclaimerEl = $('vsp-disclaimer');
+    if (disclaimerEl && view.disclaimer) {
+      disclaimerEl.textContent = view.disclaimer;
+    }
+
+    const chartSubEl = $('vsp-chart-sub');
+    if (chartSubEl) {
+      chartSubEl.textContent =
+        `Historische modeldemonstratie (${view.regionName}) · gemelde positieve tests per dag · band = empirische validatie-MAE`;
+    }
+
+    const dayRange = $('vsp-day-range');
+    const dayBadge = $('vsp-day-badge');
+    if (dayRange) {
+      dayRange.min = '0';
+      dayRange.max = String(view.points.length - 1);
+      dayRange.value = String(view.selectedDayIndex);
+    }
+    if (dayBadge) {
+      dayBadge.textContent = `${view.selectedPoint.fullDate} (dag ${view.selectedDayIndex + 1})`;
+    }
+
+    /* Grafiek: voorspelde dagwaarden + empirische validatie-MAE-band */
+    if (vspChart) {
+      const labels = view.points.map((p) => p.shortDate);
+      const waarden = view.points.map((p) => p.value);
+      const laag = view.points.map((p) => p.low);
+      const hoog = view.points.map((p) => p.high);
+
+      vspChart.zet({
+        labels,
+        series: [
+          { values: waarden, kleur: cssKleur('--besmet'), fill: true },
+        ],
+        band: { low: laag, high: hoog, kleur: cssKleur('--besmet') },
+        scheiding: {
+          index: view.selectedDayIndex,
+          label: `dag ${view.selectedDayIndex + 1}`,
+        },
+        fmtY: (v) => (v >= 10 ? fmtInt(v) : fmt1(v)),
+        tooltip: (i) => {
+          const pt = view.points[i];
+          return [
+            `${pt.fullDate} · ${view.regionName}`,
+            `Voorspeld: ${fmtInt(pt.value)} gemelde tests/dag`,
+            `Emp. validatie-MAE: ±${fmt1(pt.maeMargin)} (${fmtInt(pt.low)}–${fmtInt(pt.high)})`,
+          ];
+        },
+      });
+    }
+
+    /* Kaarten met kerncijfers + testmetrieken */
     const cards = $('vsp-cards');
     if (cards) {
+      const selPt = view.selectedPoint;
+      const scopeLabel = view.isNational ? 'Nederland' : view.regionName;
       cards.innerHTML =
         statKaart(
-          'Verwacht in ' + horizonLabel,
-          fmtInt(f.weekEinde),
-          'per 100.000, slotweek',
-          '<span class="delta neutraal">' + ICON.dash + 'marge ' + fmtInt(f.weekLaag) + ' \u2013 ' + fmtInt(f.weekHoog) + '</span>',
+          `Dag ${view.selectedDayIndex + 1} (${selPt.shortDate})`,
+          fmtInt(selPt.value),
+          'gemelde positieve tests/dag',
+          `<span class="delta neutraal">${ICON.dash}emp. validatie-MAE ±${fmt1(selPt.maeMargin)}</span>`,
           'var(--besmet)', ICON.activity
         ) +
         statKaart(
-          'Nu deze week',
-          fmtInt(f.huidigeWeek),
-          'per 100.000, deze week',
-          '<span class="delta neutraal">' + ICON.dash + 'startpunt model</span>',
+          `Totaal (${horizonLabel})`,
+          fmtInt(view.periodTotal),
+          `gem. ${fmt1(view.periodAverage)} / dag`,
+          `<span class="delta neutraal">${ICON.dash}${view.firstPoint.shortDate} t/m ${view.lastPoint.shortDate}</span>`,
           'var(--accent)', ICON.repeat
         ) +
         statKaart(
-          'R-getal in model',
-          fmtR(f.rEff),
-          scenario.label.toLowerCase(),
-          Math.abs(f.rEff - f.rHuidig) < 0.01
-            ? '<span class="delta neutraal">' + ICON.dash + 'gelijk aan nu</span>'
-            : '<span class="delta ' + (f.rEff < f.rHuidig ? 'goed' : 'slecht') + '">' +
-              (f.rEff < f.rHuidig ? ICON.down : ICON.up) +
-              fmtSigned(f.rEff - f.rHuidig, 2) + ' t.o.v. nu</span>',
-          'var(--vaccin)', ICON.repeat
+          `Test-MAE (${scopeLabel})`,
+          fmt1(view.metrics.regionalMAE),
+          'gem. absolute testfout / dag',
+          `<span class="delta neutraal">${ICON.dash}prov. gem. ${fmt1(view.metrics.provinceAvgMAE)} · NL ${fmt1(view.metrics.nationalMAE)}</span>`,
+          'var(--vaccin)', ICON.shield
         ) +
         statKaart(
-          'Groei per week',
-          '\u00d7' + f.groeiPerWeek.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-          'bij gelijkblijvend R',
-          '<span class="delta neutraal">' + ICON.dash + (f.groeiPerWeek >= 1 ? 'groeiend' : 'dalend') + '</span>',
-          'var(--hersteld)', ICON.up
+          `Test-RMSE (${scopeLabel})`,
+          fmt1(view.metrics.regionalRMSE),
+          'wortel gem. kwadraatfout',
+          `<span class="delta neutraal">${ICON.dash}prov. gem. ${fmt1(view.metrics.provinceAvgRMSE)} · NL ${fmt1(view.metrics.nationalRMSE)}</span>`,
+          'var(--hersteld)', ICON.hospital
         );
     }
 
     /* Conclusie in gewone taal */
     const conclusie = $('vsp-conclusie');
     if (conclusie) {
-      const verhouding = f.weekEinde / f.huidigeWeek;
-      let tekst;
-      if (verhouding < 0.95) {
-        tekst = 'In dit scenario daalt het aantal besmettingen van ongeveer ' + fmtInt(f.huidigeWeek) +
-          ' naar ' + fmtInt(f.weekEinde) + ' per 100.000 in de laatste week van de vooruitblik.';
-      } else if (verhouding > 1.05) {
-        tekst = 'In dit scenario stijgt het aantal besmettingen van ongeveer ' + fmtInt(f.huidigeWeek) +
-          ' naar ' + fmtInt(f.weekEinde) + ' per 100.000 in de laatste week van de vooruitblik.';
+      const startVal = view.firstPoint.value;
+      const endVal = view.lastPoint.value;
+      let verloop;
+      if (endVal < startVal) {
+        verloop = `daalt het verwachte aantal gemelde positieve tests in ${view.regionName} van ${fmtInt(startVal)} op ${view.firstPoint.fullDate} naar ${fmtInt(endVal)} op ${view.lastPoint.fullDate}.`;
+      } else if (endVal > startVal) {
+        verloop = `stijgt het verwachte aantal gemelde positieve tests in ${view.regionName} van ${fmtInt(startVal)} op ${view.firstPoint.fullDate} naar ${fmtInt(endVal)} op ${view.lastPoint.fullDate}.`;
       } else {
-        tekst = 'In dit scenario blijft het aantal besmettingen ongeveer gelijk, rond ' + fmtInt(f.weekEinde) +
-          ' per 100.000 per week.';
+        verloop = `blijft het verwachte aantal gemelde positieve tests in ${view.regionName} rond ${fmtInt(endVal)} per dag.`;
       }
       conclusie.textContent =
-        tekst + ' (onzekerheidsmarge: ' + fmtInt(f.weekLaag) + ' \u2013 ' + fmtInt(f.weekHoog) + ').';
+        `In deze historische modeldemonstratie over ${horizonLabel} (${view.horizonDays} dagen) ${verloop} ` +
+        `Let op: hoe verder vooruit wordt voorspeld, hoe groter de onzekerheid (empirische validatie-MAE op dag ${view.horizonDays}: ±${fmt1(view.lastPoint.maeMargin)} tests/dag).`;
     }
-  }
 
-  const vspScenario = $('vsp-scenario');
-  if (vspScenario) {
-    vspScenario.addEventListener('click', (e) => {
-      const knop = e.target.closest('button[data-scenario]');
-      if (!knop) return;
-      state.scenario = knop.dataset.scenario;
-      zetPilGroep(vspScenario, knop);
-      renderPrediction();
-    });
+    /* Modelinformatie & betrouwbaarheid */
+    const metaGrid = $('vsp-meta-grid');
+    if (metaGrid) {
+      const paramStr = Object.entries(view.modelParams)
+        .map(([k, v]) => `${k}: ${String(v).replace('.', ',')}`)
+        .join(' · ');
+      const items = [
+        { label: 'Gebruikt model', value: view.model },
+        { label: 'Modelparameters', value: paramStr || 'Standaard' },
+        {
+          label: 'Historische dataset',
+          value: `${fmtIsoDate(view.historicalFrom, true)} t/m ${fmtIsoDate(view.historicalUntil, true)} (${fmtInt(view.historicalDays)} d.)`,
+        },
+        {
+          label: 'Gekozen termijn',
+          value: `${horizonLabel} (${view.horizonDays} dagen vanaf ${view.firstPoint.fullDate})`,
+        },
+        {
+          label: `Testset ${view.isNational ? 'Nederland' : view.regionName}`,
+          value: `MAE ${fmt1(view.metrics.regionalMAE)} · RMSE ${fmt1(view.metrics.regionalRMSE)}`,
+        },
+        {
+          label: 'Testset landelijk / prov. gem.',
+          value: `NL MAE ${fmt1(view.metrics.nationalMAE)} · gem. ${fmt1(view.metrics.provinceAvgMAE)}`,
+        },
+      ];
+      metaGrid.innerHTML = items
+        .map(
+          (item) =>
+            `<div class="vsp-meta-item"><dt>${escapeHtml(item.label)}</dt><dd>${escapeHtml(item.value)}</dd></div>`
+        )
+        .join('');
+    }
+
+    const empiricalNoteEl = $('vsp-empirical-note');
+    if (empiricalNoteEl) {
+      const parts = [view.selectionBasis, view.empiricalNote, view.noteOnDifferences].filter(Boolean);
+      empiricalNoteEl.textContent = parts.join(' ');
+    }
+
+    /* Dagelijkse voorspellingswaarden tabel */
+    const dailySub = $('vsp-daily-sub');
+    if (dailySub) {
+      dailySub.textContent =
+        `${view.regionName}: verwachte gemelde positieve tests per dag (${view.firstPoint.fullDate} t/m ${view.lastPoint.fullDate}) · tik op een rij voor kaartweergave`;
+    }
+
+    const dailyTbody = document.querySelector('#vsp-daily-table tbody');
+    if (dailyTbody) {
+      dailyTbody.innerHTML = view.points
+        .map((pt) => {
+          const selectedClass = pt.index === view.selectedDayIndex ? ' class="is-selected"' : '';
+          return (
+            `<tr${selectedClass} data-day-idx="${pt.index}" tabindex="0" aria-label="${escapeHtml(pt.fullDate)}: ${fmtInt(pt.value)} gemelde positieve tests">` +
+            `<td class="naam">${escapeHtml(pt.fullDate)}</td>` +
+            `<td>Dag ${pt.index + 1}</td>` +
+            `<td class="num">${fmtInt(pt.value)}</td>` +
+            `<td class="num">±${fmt1(pt.maeMargin)}</td>` +
+            `</tr>`
+          );
+        })
+        .join('');
+    }
+
+    /* Beperkingen */
+    const limitationsEl = $('vsp-limitations');
+    if (limitationsEl && view.limitations.length > 0) {
+      limitationsEl.innerHTML = view.limitations
+        .map((lim) => `<li>${escapeHtml(lim)}</li>`)
+        .join('');
+    }
+
+    syncPredictionMap(view);
   }
 
   const vspHorizon = $('vsp-horizon');
@@ -870,16 +1169,133 @@ import {
       const knop = e.target.closest('button[data-days]');
       if (!knop) return;
       state.horizon = Number(knop.dataset.days);
-      zetPilGroep(vspHorizon, knop);
+      state.forecastDayIndex =
+        state.forecastDayIndex == null
+          ? state.horizon - 1
+          : Math.min(state.forecastDayIndex, state.horizon - 1);
+      syncHorizonPills();
       renderPrediction();
     });
   }
+
+  const vspDayRange = $('vsp-day-range');
+  if (vspDayRange) {
+    vspDayRange.addEventListener('input', () => {
+      state.forecastDayIndex = Number(vspDayRange.value);
+      renderPrediction();
+    });
+  }
+
+  const vspDailyTable = $('vsp-daily-table');
+  if (vspDailyTable) {
+    const selectRowDay = (row) => {
+      if (!row || row.dataset.dayIdx == null) return;
+      state.forecastDayIndex = Number(row.dataset.dayIdx);
+      renderPrediction();
+    };
+    vspDailyTable.addEventListener('click', (e) => {
+      const row = e.target.closest('tr[data-day-idx]');
+      if (row) selectRowDay(row);
+    });
+    vspDailyTable.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const row = e.target.closest('tr[data-day-idx]');
+        if (row) {
+          e.preventDefault();
+          selectRowDay(row);
+        }
+      }
+    });
+  }
+
+  const vspShowMapBtn = $('vsp-show-map');
+  if (vspShowMapBtn) {
+    vspShowMapBtn.addEventListener('click', () => {
+      document.dispatchEvent(new CustomEvent('voorspelling-toon-kaart'));
+    });
+  }
+
+  /* ---------- Kaart-dock op de landingspagina (historisch vs voorspellingen) ---------- */
+  const mapModeSwitch = $('map-mode-switch');
+  if (mapModeSwitch) {
+    mapModeSwitch.addEventListener('click', (e) => {
+      const knop = e.target.closest('button[data-mode]');
+      if (!knop) return;
+      state.mapMode = knop.dataset.mode === 'voorspelling' ? 'voorspelling' : 'historisch';
+      renderMapDock();
+    });
+  }
+
+  const mapPwsInfoBtn = $('map-pws-info-btn');
+  const mapPwsInfo = $('map-pws-info');
+  if (mapPwsInfoBtn && mapPwsInfo) {
+    mapPwsInfoBtn.addEventListener('click', () => {
+      const open = mapPwsInfo.hidden;
+      mapPwsInfo.hidden = !open;
+      mapPwsInfoBtn.classList.toggle('is-open', open);
+      mapPwsInfoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  const mapDockHorizon = $('map-dock-horizon');
+  if (mapDockHorizon) {
+    mapDockHorizon.addEventListener('click', (e) => {
+      const knop = e.target.closest('button[data-days]');
+      if (!knop) return;
+      state.horizon = Number(knop.dataset.days);
+      state.forecastDayIndex =
+        state.forecastDayIndex == null
+          ? state.horizon - 1
+          : Math.min(state.forecastDayIndex, state.horizon - 1);
+      syncHorizonPills();
+      renderMapDock();
+    });
+  }
+
+  const mapDockDate = $('map-dock-date');
+  if (mapDockDate) {
+    mapDockDate.addEventListener('change', () => {
+      state.forecastDayIndex = Number(mapDockDate.value);
+      renderMapDock();
+    });
+  }
+
+  function stepForecastDay(delta) {
+    if (!predictionsData) return;
+    const maxIdx = Math.max(0, state.horizon - 1);
+    const currentIdx = state.forecastDayIndex == null ? maxIdx : state.forecastDayIndex;
+    const nextIdx = Math.max(0, Math.min(maxIdx, currentIdx + Number(delta || 0)));
+    if (nextIdx === currentIdx && state.forecastDayIndex != null) return;
+    state.forecastDayIndex = nextIdx;
+    renderZichtbareMonitorPagina();
+  }
+
+  const mapDockPrev = $('map-dock-prev');
+  if (mapDockPrev) {
+    mapDockPrev.addEventListener('click', () => stepForecastDay(-1));
+  }
+
+  const mapDockNext = $('map-dock-next');
+  if (mapDockNext) {
+    mapDockNext.addEventListener('click', () => stepForecastDay(1));
+  }
+
+  const mapDockReset = $('map-dock-reset');
+  if (mapDockReset) {
+    mapDockReset.addEventListener('click', () => zetRegio(NATIONAL_ID, true));
+  }
+
+  document.addEventListener('kaart-voorspelling-dag-stap', (e) => {
+    const delta = e.detail && typeof e.detail.delta === 'number' ? e.detail.delta : 0;
+    if (delta !== 0) stepForecastDay(delta);
+  });
 
   /* ============================================================
    * Pagina-wissel en formaat-wijziging
    * ============================================================ */
   function renderZichtbareMonitorPagina() {
-    if (state.pagina === 'p-dashboard') renderDashboard();
+    if (state.pagina === 'p-menu') renderMapDock();
+    else if (state.pagina === 'p-dashboard') renderDashboard();
     else if (state.pagina === 'p-statistiek') renderStatistics();
     else if (state.pagina === 'p-voorspelling') renderPrediction();
   }
@@ -888,6 +1304,10 @@ import {
     const id = e.detail && e.detail.id;
     if (!id) return;
     state.pagina = id;
+    if (!isForecastMapActive()) {
+      syncPredictionMap(null);
+    }
+    syncHorizonPills();
     renderZichtbareMonitorPagina();
   });
 
@@ -901,4 +1321,5 @@ import {
     .addEventListener('change', renderZichtbareMonitorPagina);
 
   vulRegioSelects();
+  ensurePredictionsLoaded();
 })();
