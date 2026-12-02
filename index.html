@@ -94,6 +94,12 @@
             <select id="map-layer" aria-label="Kies kaartlaag"></select>
           </label>
 
+          <div class="map-forecast-pill" id="map-forecast-pill" hidden role="group" aria-label="Kies voorspellingsdatum op kaart">
+            <button type="button" id="map-forecast-prev" aria-label="Vorige datum">‹</button>
+            <span id="map-forecast-date-text">1 apr 2023</span>
+            <button type="button" id="map-forecast-next" aria-label="Volgende datum">›</button>
+          </div>
+
           <div class="map-legend" id="map-legend" aria-hidden="true"></div>
 
           <!-- Bediening: vergrootglas + zoom + sluiten (grote weergave) -->
@@ -147,10 +153,76 @@
 
         <div class="appbody">
 
-          <!-- Landingspagina (menu met alle opties onder de kaart) -->
+          <!-- Landingspagina (menu met kaartmodus + alle opties onder de kaart) -->
           <section class="page" id="p-menu">
             <h1>VirusSim</h1>
-            <p class="lead">Bekijk de cijfers, of ontdek meer over virussen en pandemieën.</p>
+            <p class="lead">Bekijk historische gegevens of verken modelvoorspellingen op de kaart.</p>
+
+            <!-- Kaartmodus: schakelen tussen historische gegevens en Python-voorspellingen -->
+            <section class="map-dock" id="map-dock" aria-label="Kaartweergave en voorspellingen">
+              <div class="map-dock-top">
+                <div class="pillgroup breed" id="map-mode-switch" role="group" aria-label="Kies gegevensbron voor de kaart">
+                  <button type="button" data-mode="historisch" class="is-actief" aria-pressed="true">Historische gegevens</button>
+                  <button type="button" data-mode="voorspelling" aria-pressed="false">Voorspellingen</button>
+                </div>
+                <button type="button" id="map-pws-info-btn" class="map-info-btn" aria-label="Onderzoekscontext en beperkingen van dit profielwerkstuk" aria-expanded="false" aria-controls="map-pws-info" title="Onderzoekscontext &amp; beperkingen">
+                  i
+                </button>
+              </div>
+
+              <div class="map-pws-info" id="map-pws-info" hidden>
+                <h3>Profielwerkstuk (PWS): onderzoek &amp; beperkingen</h3>
+                <p>VirusMonitor is ontwikkeld als onderdeel van een profielwerkstuk (5 vwo). Dit project is bedoeld als educatief onderzoek en demonstratie van hoe wiskundige modellen en data kunnen worden gebruikt om virusverspreiding te onderzoeken.</p>
+                <ul>
+                  <li>Het onderzoek is uitgevoerd door middelbare scholieren en is daarom beperkt door de beschikbare tijd, middelen, kennis en gegevens.</li>
+                  <li>Het gebruikte model is een vereenvoudiging van de werkelijkheid en kan niet alle factoren meenemen die invloed hebben op virusverspreiding.</li>
+                  <li>De beschikbare historische gegevens (RIVM, 28 feb 2020 t/m 31 mrt 2023) en de omvang van het onderzoek beperken de nauwkeurigheid en betrouwbaarheid van de voorspellingen.</li>
+                  <li>Bij een uitgebreider onderzoek, met meer gegevens, meer proefnemingen, aanvullende variabelen, geavanceerdere modellen en uitgebreidere validatie, zouden mogelijk nauwkeurigere en betrouwbaardere resultaten kunnen worden bereikt. Dit is echter niet gegarandeerd.</li>
+                </ul>
+                <p><strong>Let op:</strong> De voorspellingen beginnen op 1 april 2023, zijn historische modelvoorspellingen (geen actuele cijfers voor 2026) en zijn niet bedoeld voor medische, beleidsmatige of andere professionele beslissingen.</p>
+              </div>
+
+              <div class="map-dock-forecast" id="map-dock-forecast" hidden>
+                <div class="map-dock-warn" role="note">
+                  <strong>Historische modelvoorspelling:</strong> gebaseerd op RIVM-meldingen van 28 feb 2020 t/m 31 mrt 2023 (start 1 apr 2023). Geen actuele cijfers of voorspellingen voor 2026.
+                </div>
+
+                <p class="map-dock-error" id="map-dock-error" hidden aria-live="polite"></p>
+
+                <div id="map-dock-controls">
+                  <div class="pillgroup breed" id="map-dock-horizon" role="group" aria-label="Voorspellingsperiode op kaart">
+                    <button type="button" data-days="7" class="is-actief" aria-pressed="true">7 dagen</button>
+                    <button type="button" data-days="14" aria-pressed="false">14 dagen</button>
+                    <button type="button" data-days="21" aria-pressed="false">21 dagen</button>
+                    <button type="button" data-days="28" aria-pressed="false">28 dagen</button>
+                  </div>
+
+                  <div class="map-dock-daterow">
+                    <button type="button" id="map-dock-prev" aria-label="Vorige datum">‹</button>
+                    <select id="map-dock-date" aria-label="Kies datum binnen voorspellingsperiode"></select>
+                    <button type="button" id="map-dock-next" aria-label="Volgende datum">›</button>
+                  </div>
+
+                  <article class="box map-dock-card" id="map-dock-card" aria-live="polite">
+                    <div class="map-dock-card-head">
+                      <div>
+                        <h2 id="map-dock-region">Nederland</h2>
+                        <p class="chart-sub" id="map-dock-meta">Periode: 7 dagen · datum: —</p>
+                      </div>
+                      <button type="button" id="map-dock-reset" class="map-dock-reset" hidden>Heel Nederland</button>
+                    </div>
+
+                    <div class="map-dock-kpi">
+                      <span class="map-dock-kpi-val" id="map-dock-value">—</span>
+                      <span class="map-dock-kpi-label" id="map-dock-unit">voorspelde gemelde positieve tests op deze datum</span>
+                    </div>
+
+                    <canvas id="map-dock-chart" role="img" aria-label="Grafiek met voorspellingsverloop voor de geselecteerde regio"></canvas>
+                    <p class="chart-sub map-dock-hint" id="map-dock-hint">Tik op een provincie op de kaart om de provinciale voorspelling en het verloop te bekijken.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
 
           <div class="menu">
             <p class="menu-groep-label">Cijfers &amp; analyse</p>
@@ -164,7 +236,7 @@
             </button>
             <button class="menuitem" data-page="p-voorspelling">
               <b>Voorspelling</b>
-              <span>Verwachting voor de komende weken (demo)</span>
+              <span>Historische modeldemonstratie (t/m mrt 2023)</span>
             </button>
 
             <p class="menu-groep-label">Ontdek &amp; simulatie</p>
@@ -382,9 +454,10 @@
           </p>
         </section>
 
-        <!-- Voorspelling (demo-model) -->
+        <!-- Voorspelling (historische modeldemonstratie o.b.v. RIVM t/m 31 maart 2023) -->
         <section class="page" id="p-voorspelling" hidden>
           <h1>Voorspelling</h1>
+          <p class="lead">Historische modeldemonstratie op basis van gemelde positieve COVID-19-tests van het RIVM (tot en met 31 maart 2023).</p>
 
           <div class="demo-banner" role="note">
             <svg class="demo-banner-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -392,42 +465,89 @@
               <path d="M12 9v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
               <path d="M12 17h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
             </svg>
-            <p><b>Demo-voorspelling.</b> Deze cijfers komen uit een simpel rekenmodel met nep-data. Geen echte AI en geen echte kijk in de toekomst.</p>
+            <p id="vsp-disclaimer">Deze voorspellingen zijn gebaseerd op historische COVID-19-meldingen van het RIVM tot en met 31 maart 2023. De gegevens zijn niet actueel en de voorspellingen vormen geen actuele verwachting van de virusverspreiding in Nederland.</p>
           </div>
 
-          <div class="filterbar">
-            <label class="filter-select">
-              <span>Regio</span>
-              <select id="vsp-regio" aria-label="Kies regio"></select>
-            </label>
-            <div class="pillgroup" id="vsp-horizon" role="group" aria-label="Vooruitkijken">
+          <div class="vsp-controls">
+            <div class="vsp-regio-row">
+              <label class="filter-select" for="vsp-regio">
+                <span>Regio</span>
+                <select id="vsp-regio" aria-label="Kies regio"></select>
+              </label>
+              <button type="button" class="vsp-map-btn" id="vsp-show-map">
+                Bekijk op kaart
+              </button>
+            </div>
+            <div class="pillgroup breed" id="vsp-horizon" role="group" aria-label="Voorspellingstermijn">
               <button type="button" data-days="7" class="is-actief" aria-pressed="true">1 week</button>
               <button type="button" data-days="14" aria-pressed="false">2 weken</button>
+              <button type="button" data-days="21" aria-pressed="false">3 weken</button>
               <button type="button" data-days="28" aria-pressed="false">4 weken</button>
             </div>
           </div>
 
-          <div class="pillgroup breed" id="vsp-scenario" role="group" aria-label="Scenario">
-            <button type="button" data-scenario="trend" class="is-actief" aria-pressed="true">Huidige trend</button>
-            <button type="button" data-scenario="maatregelen" aria-pressed="false">Maatregelen</button>
-            <button type="button" data-scenario="variant" aria-pressed="false">Nieuwe variant</button>
-          </div>
-          <p class="chart-sub scenario-uitleg" id="vsp-scenario-uitleg">Het R-getal blijft zoals het nu is.</p>
+          <p class="note" id="vsp-status" hidden aria-live="polite"></p>
 
           <section class="box chartbox">
-            <h2>Verwachting besmettingen</h2>
-            <p class="chart-sub">Per 100.000 per dag · geschiedenis en voorspelling met onzekerheidsmarge</p>
-            <canvas id="vsp-chart" role="img" aria-label="Grafiek met voorspelling van besmettingen en onzekerheidsmarge"></canvas>
+            <h2>Verwachte gemelde positieve tests</h2>
+            <p class="chart-sub" id="vsp-chart-sub">Historische modeldemonstratie (gemelde positieve tests per dag) · gearceerde band = empirische validatie-MAE</p>
+            <canvas id="vsp-chart" role="img" aria-label="Grafiek met historische modelvoorspelling van gemelde positieve tests per dag en empirische validatie-MAE"></canvas>
+            <div class="vsp-daybar">
+              <div class="vsp-daybar-head">
+                <label for="vsp-day-range">Geselecteerde voorspellingsdag</label>
+                <span class="vsp-day-badge" id="vsp-day-badge">—</span>
+              </div>
+              <input id="vsp-day-range" type="range" min="0" max="6" value="6" aria-label="Kies voorspellingsdag voor grafiek en kaart">
+            </div>
           </section>
 
           <div class="statgrid" id="vsp-cards"></div>
           <p class="voorspelling-conclusie" id="vsp-conclusie" aria-live="polite"></p>
 
+          <section class="box vsp-meta-box" aria-label="Modelinformatie en betrouwbaarheid">
+            <h2>Modelinformatie &amp; betrouwbaarheid</h2>
+            <p class="chart-sub" id="vsp-model-subtitle">Geselecteerd voorspellingsmodel en foutmetrieken op de historische testset</p>
+            <dl class="vsp-meta-grid" id="vsp-meta-grid"></dl>
+            <p class="vsp-meta-note" id="vsp-empirical-note"></p>
+          </section>
+
+          <section class="box">
+            <h2>Voorspelling per dag</h2>
+            <p class="chart-sub" id="vsp-daily-sub">Gemelde positieve tests per dag · tik op een dag om die op de kaart te bekijken</p>
+            <div class="tablewrap">
+              <table class="datatable vsp-daily-table" id="vsp-daily-table">
+                <thead>
+                  <tr>
+                    <th>Datum</th>
+                    <th>Dag</th>
+                    <th>Verwacht</th>
+                    <th>Emp. MAE (±)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
           <section class="box info">
-            <h2>Hoe werkt deze voorspelling?</h2>
-            <p>Het model kijkt naar het R-getal: het aantal mensen dat &eacute;&eacute;n besmette persoon gemiddeld aansteekt. Is R groter dan 1, dan vermenigvuldigen de besmettingen zich elke generatie (ongeveer 4 dagen) met R.</p>
-            <p>Verder vooruit kijken wordt onzekerder. Daarom tekent de grafiek een grijze band rond de lijn: hoe breder de band, hoe minder zeker de voorspelling.</p>
-            <p>Echte voorspellingen, zoals die van het RIVM, gebruiken veel meer data: leeftijden, contacten, vaccinaties en reisgedrag. Dit demo-model gebruikt alleen het R-getal.</p>
+            <h2>Beperkingen &amp; onderzoekscontext (PWS)</h2>
+            <p><strong>Historische dataset:</strong> De gebruikte RIVM-dataset loopt van 28 februari 2020 tot en met 31 maart 2023. De modelvoorspellingen starten op 1 april 2023 en vormen dus geen actuele besmettingscijfers of actuele voorspellingen voor 2026.</p>
+            <ul id="vsp-limitations">
+              <li>De gegevens zijn afkomstig van historische RIVM-meldingen (gemelde positieve tests, niet alle daadwerkelijke besmettingen).</li>
+              <li>De gegevens worden sinds 1 april 2023 niet meer bijgewerkt.</li>
+              <li>De voorspellingen zijn een historische modeldemonstratie en geen actuele besmettingscijfers.</li>
+              <li>De onzekerheid neemt toe naarmate verder vooruit wordt voorspeld.</li>
+            </ul>
+            <p id="vsp-method-note">De gearceerde band rondom de lijn toont de empirische gemiddelde absolute fout (MAE) uit historische validatiebacktests; dit is geen statistisch betrouwbaarheidsinterval.</p>
+            <h3>Over dit profielwerkstuk</h3>
+            <p>VirusMonitor is ontwikkeld als onderdeel van een profielwerkstuk (5 vwo). Dit project is bedoeld als educatief onderzoek en demonstratie van hoe wiskundige modellen en data kunnen worden gebruikt om virusverspreiding te onderzoeken.</p>
+            <ul>
+              <li>Het onderzoek is uitgevoerd door middelbare scholieren en is daarom beperkt door de beschikbare tijd, middelen, kennis en gegevens.</li>
+              <li>Het gebruikte model is een vereenvoudiging van de werkelijkheid en kan niet alle factoren meenemen die invloed hebben op virusverspreiding.</li>
+              <li>De beschikbare historische gegevens en de omvang van het onderzoek beperken de nauwkeurigheid en betrouwbaarheid van de voorspellingen.</li>
+              <li>Bij een uitgebreider onderzoek, met meer gegevens, meer proefnemingen, aanvullende variabelen, geavanceerdere modellen en uitgebreidere validatie, zouden mogelijk nauwkeurigere en betrouwbaardere resultaten kunnen worden bereikt. Dit is echter niet gegarandeerd.</li>
+            </ul>
+            <p>De voorspellingen zijn nadrukkelijk niet bedoeld voor medische, beleidsmatige of andere professionele beslissingen.</p>
           </section>
         </section>
 
@@ -528,23 +648,26 @@
         <section class="page" id="p-over" hidden>
           <h1>Over deze app</h1>
           <div class="box info">
-            <h2>Waarvoor is het gemaakt?</h2>
-            <p>VirusSim is gemaakt voor een profielwerkstuk over de vraag hoe Big Data kan helpen bij het bestrijden van pandemieën.</p>
+            <h2>Profielwerkstuk (PWS) &amp; doel</h2>
+            <p>VirusMonitor / VirusSim is ontwikkeld als onderdeel van een profielwerkstuk (5 vwo) over hoe Big Data en wiskundige modellen kunnen helpen bij het onderzoeken en bestrijden van pandemieën.</p>
+            <p>Dit project is bedoeld als educatief onderzoek en demonstratie van hoe wiskundige modellen en data kunnen worden gebruikt om virusverspreiding te onderzoeken.</p>
 
             <h2>Gemaakt door</h2>
             <p><span id="maker">Steyn</span></p>
-            <p>Mede mogelijk gemaakt door mijn goede vrienden en teamgenoten voor het profielwerkstuk, Doutzen en Jort!.</p>
+            <p>Mede mogelijk gemaakt door mijn goede vrienden en teamgenoten voor het profielwerkstuk, Doutzen en Jort!</p>
 
-            <h2>Wat kan het model niet?</h2>
+            <h2>Onderzoekscontext &amp; beperkingen van het model</h2>
             <ul>
-              <li>Het is een sterk vereenvoudigd SIR-model, geen echte voorspelling.</li>
-              <li>Mensen bewegen willekeurig en er zijn geen leeftijden, steden of ziekenhuizen.</li>
-              <li>Er is geen incubatietijd en iedereen heeft dezelfde kans om besmet te raken.</li>
-              <li>Vaccinatie beschermt in het model altijd voor 100%. In het echt is dat meestal minder.</li>
+              <li>Het onderzoek is uitgevoerd door middelbare scholieren en is daarom beperkt door de beschikbare tijd, middelen, kennis en gegevens.</li>
+              <li>Zowel het SIR-simulatiemodel als het voorspellingsmodel is een vereenvoudiging van de werkelijkheid en kan niet alle factoren meenemen die invloed hebben op virusverspreiding.</li>
+              <li>De voorspellingen zijn gebaseerd op historische RIVM-gegevens van 28 februari 2020 t/m 31 maart 2023 (start voorspelling: 1 april 2023). Het zijn historische modelvoorspellingen en geen actuele cijfers voor 2026.</li>
+              <li>De beschikbare historische gegevens en de omvang van het onderzoek beperken de nauwkeurigheid en betrouwbaarheid van de voorspellingen.</li>
+              <li>Bij een uitgebreider onderzoek, met meer gegevens, meer proefnemingen, aanvullende variabelen, geavanceerdere modellen en uitgebreidere validatie, zouden mogelijk nauwkeurigere en betrouwbaardere resultaten kunnen worden bereikt. Dit is echter niet gegarandeerd.</li>
             </ul>
+            <p><strong>Belangrijk:</strong> De getoonde gegevens en voorspellingen zijn niet bedoeld voor medische, beleidsmatige of andere professionele beslissingen.</p>
 
             <h2>Meer lezen</h2>
-            <p>Zoek voor betrouwbare cijfers bij het RIVM, de WHO en Johns Hopkins University.</p>
+            <p>Zoek voor actuele en betrouwbare cijfers bij het RIVM, de WHO en Johns Hopkins University.</p>
           </div>
         </section>
 
