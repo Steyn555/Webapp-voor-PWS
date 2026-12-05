@@ -1,9 +1,9 @@
 {
-  "name": "virussim",
+  "name": "virusmonitor",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "VirusSim / VirusMonitor - Interactieve simulatie en epidemiologisch dashboard over virusverspreiding in Nederland",
+  "description": "VirusMonitor - Interactieve kaart, epidemiologisch dashboard en virusvoorspellingen over virusverspreiding in Nederland",
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",

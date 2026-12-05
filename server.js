@@ -19,5 +19,5 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, HOST, () => {
-  console.log(`VirusSim server listening on http://${HOST}:${PORT}`);
+  console.log(`VirusMonitor server listening on http://${HOST}:${PORT}`);
 });

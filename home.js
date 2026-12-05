@@ -86,7 +86,7 @@
 
   beginKnop.addEventListener('click', openApp);
 
-  /* ---------- Pagina's binnen VirusSim ---------- */
+  /* ---------- Pagina's binnen VirusMonitor ---------- */
   function toonPagina(id) {
     // Simulatie pauzeren als je de simulatiepagina verlaat
     if (huidige === 'p-sim' && id !== 'p-sim') {
