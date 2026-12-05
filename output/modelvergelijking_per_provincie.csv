@@ -1,0 +1,241 @@
+﻿Horizon_dagen,Model,Provincie,MAE,RMSE
+7,Persistence,Drenthe,14.25,21.91
+7,Persistence,Flevoland,6.59,8.69
+7,Persistence,Fryslân,12.18,16.85
+7,Persistence,Gelderland,48.43,65.52
+7,Persistence,Groningen,12.28,16.92
+7,Persistence,Limburg,28.55,39.06
+7,Persistence,Noord-Brabant,63.43,92.08
+7,Persistence,Noord-Holland,52.23,69.58
+7,Persistence,Overijssel,21.69,28.69
+7,Persistence,Utrecht,30.53,42.15
+7,Persistence,Zeeland,10.42,14.47
+7,Persistence,Zuid-Holland,72.7,101.03
+7,Zevendaags gemiddelde,Drenthe,11.8,17.27
+7,Zevendaags gemiddelde,Flevoland,5.81,7.66
+7,Zevendaags gemiddelde,Fryslân,10.47,14.27
+7,Zevendaags gemiddelde,Gelderland,44.37,60.67
+7,Zevendaags gemiddelde,Groningen,10.1,13.64
+7,Zevendaags gemiddelde,Limburg,25.46,35.6
+7,Zevendaags gemiddelde,Noord-Brabant,54.28,78.94
+7,Zevendaags gemiddelde,Noord-Holland,43.37,59.65
+7,Zevendaags gemiddelde,Overijssel,19.97,28.01
+7,Zevendaags gemiddelde,Utrecht,27.6,37.97
+7,Zevendaags gemiddelde,Zeeland,8.89,12.09
+7,Zevendaags gemiddelde,Zuid-Holland,61.67,86.32
+7,Seasonal naive,Drenthe,11.15,17.63
+7,Seasonal naive,Flevoland,6.4,8.69
+7,Seasonal naive,Fryslân,11.77,16.89
+7,Seasonal naive,Gelderland,35.52,52.17
+7,Seasonal naive,Groningen,9.33,13.55
+7,Seasonal naive,Limburg,20.35,31.99
+7,Seasonal naive,Noord-Brabant,44.95,69.77
+7,Seasonal naive,Noord-Holland,35.44,50.81
+7,Seasonal naive,Overijssel,17.31,25.79
+7,Seasonal naive,Utrecht,25.95,37.43
+7,Seasonal naive,Zeeland,9.38,13.13
+7,Seasonal naive,Zuid-Holland,45.13,68.62
+7,Damped trend,Drenthe,11.79,17.06
+7,Damped trend,Flevoland,5.62,7.55
+7,Damped trend,Fryslân,9.5,13.14
+7,Damped trend,Gelderland,39.26,53.3
+7,Damped trend,Groningen,9.39,12.62
+7,Damped trend,Limburg,23.18,32.23
+7,Damped trend,Noord-Brabant,49.42,72.44
+7,Damped trend,Noord-Holland,40.8,55.17
+7,Damped trend,Overijssel,16.72,23.28
+7,Damped trend,Utrecht,25.55,35.77
+7,Damped trend,Zeeland,8.6,11.54
+7,Damped trend,Zuid-Holland,56.11,78.42
+7,LSTM,Drenthe,13.77,20.69
+7,LSTM,Flevoland,6.58,8.66
+7,LSTM,Fryslân,12.16,16.61
+7,LSTM,Gelderland,48.13,65.64
+7,LSTM,Groningen,11.18,15.22
+7,LSTM,Limburg,28.37,38.93
+7,LSTM,Noord-Brabant,63.03,90.89
+7,LSTM,Noord-Holland,50.67,66.4
+7,LSTM,Overijssel,25.87,33.53
+7,LSTM,Utrecht,28.74,39.34
+7,LSTM,Zeeland,12.07,16.44
+7,LSTM,Zuid-Holland,66.6,89.51
+14,Persistence,Drenthe,15.12,23.03
+14,Persistence,Flevoland,7.3,9.71
+14,Persistence,Fryslân,13.32,18.45
+14,Persistence,Gelderland,56.33,77.72
+14,Persistence,Groningen,13.1,17.96
+14,Persistence,Limburg,33.0,45.45
+14,Persistence,Noord-Brabant,70.81,103.51
+14,Persistence,Noord-Holland,57.88,78.37
+14,Persistence,Overijssel,24.81,33.82
+14,Persistence,Utrecht,33.93,48.62
+14,Persistence,Zeeland,11.29,15.97
+14,Persistence,Zuid-Holland,80.3,113.88
+14,Zevendaags gemiddelde,Drenthe,13.03,18.91
+14,Zevendaags gemiddelde,Flevoland,6.78,9.05
+14,Zevendaags gemiddelde,Fryslân,12.4,16.82
+14,Zevendaags gemiddelde,Gelderland,54.4,76.87
+14,Zevendaags gemiddelde,Groningen,11.38,15.51
+14,Zevendaags gemiddelde,Limburg,31.23,43.92
+14,Zevendaags gemiddelde,Noord-Brabant,64.7,94.55
+14,Zevendaags gemiddelde,Noord-Holland,51.92,71.85
+14,Zevendaags gemiddelde,Overijssel,24.12,34.92
+14,Zevendaags gemiddelde,Utrecht,32.92,46.54
+14,Zevendaags gemiddelde,Zeeland,10.28,14.27
+14,Zevendaags gemiddelde,Zuid-Holland,72.72,104.16
+14,Seasonal naive,Drenthe,12.69,20.1
+14,Seasonal naive,Flevoland,7.47,10.04
+14,Seasonal naive,Fryslân,13.53,19.27
+14,Seasonal naive,Gelderland,47.15,72.41
+14,Seasonal naive,Groningen,10.81,15.96
+14,Seasonal naive,Limburg,27.39,41.71
+14,Seasonal naive,Noord-Brabant,56.14,90.05
+14,Seasonal naive,Noord-Holland,45.06,65.79
+14,Seasonal naive,Overijssel,21.62,33.98
+14,Seasonal naive,Utrecht,31.07,46.95
+14,Seasonal naive,Zeeland,10.59,15.28
+14,Seasonal naive,Zuid-Holland,57.64,93.98
+14,Damped trend,Drenthe,12.62,18.06
+14,Damped trend,Flevoland,6.25,8.47
+14,Damped trend,Fryslân,11.14,14.99
+14,Damped trend,Gelderland,48.21,67.17
+14,Damped trend,Groningen,10.14,13.6
+14,Damped trend,Limburg,27.73,38.08
+14,Damped trend,Noord-Brabant,58.24,85.01
+14,Damped trend,Noord-Holland,47.53,64.88
+14,Damped trend,Overijssel,19.34,27.95
+14,Damped trend,Utrecht,30.25,44.76
+14,Damped trend,Zeeland,9.83,13.66
+14,Damped trend,Zuid-Holland,65.42,94.18
+14,LSTM,Drenthe,14.02,20.39
+14,LSTM,Flevoland,7.7,10.31
+14,LSTM,Fryslân,14.33,19.6
+14,LSTM,Gelderland,55.49,78.29
+14,LSTM,Groningen,11.07,14.79
+14,LSTM,Limburg,30.98,42.01
+14,LSTM,Noord-Brabant,72.0,106.16
+14,LSTM,Noord-Holland,56.56,74.63
+14,LSTM,Overijssel,37.5,50.39
+14,LSTM,Utrecht,31.77,44.0
+14,LSTM,Zeeland,17.0,23.23
+14,LSTM,Zuid-Holland,66.02,86.97
+21,Persistence,Drenthe,15.88,24.47
+21,Persistence,Flevoland,8.03,10.89
+21,Persistence,Fryslân,14.57,20.65
+21,Persistence,Gelderland,63.33,89.94
+21,Persistence,Groningen,14.0,19.54
+21,Persistence,Limburg,37.28,52.58
+21,Persistence,Noord-Brabant,76.5,113.7
+21,Persistence,Noord-Holland,64.27,88.73
+21,Persistence,Overijssel,27.4,38.55
+21,Persistence,Utrecht,38.14,55.8
+21,Persistence,Zeeland,12.5,17.85
+21,Persistence,Zuid-Holland,87.96,128.14
+21,Zevendaags gemiddelde,Drenthe,14.39,21.01
+21,Zevendaags gemiddelde,Flevoland,7.78,10.59
+21,Zevendaags gemiddelde,Fryslân,14.11,19.62
+21,Zevendaags gemiddelde,Gelderland,62.65,90.91
+21,Zevendaags gemiddelde,Groningen,12.75,17.76
+21,Zevendaags gemiddelde,Limburg,36.23,52.28
+21,Zevendaags gemiddelde,Noord-Brabant,71.91,107.88
+21,Zevendaags gemiddelde,Noord-Holland,59.98,84.2
+21,Zevendaags gemiddelde,Overijssel,27.51,40.83
+21,Zevendaags gemiddelde,Utrecht,37.95,54.7
+21,Zevendaags gemiddelde,Zeeland,11.69,16.4
+21,Zevendaags gemiddelde,Zuid-Holland,83.24,121.86
+21,Seasonal naive,Drenthe,14.03,22.45
+21,Seasonal naive,Flevoland,8.42,11.65
+21,Seasonal naive,Fryslân,14.84,21.63
+21,Seasonal naive,Gelderland,55.99,88.25
+21,Seasonal naive,Groningen,12.16,18.26
+21,Seasonal naive,Limburg,32.78,50.91
+21,Seasonal naive,Noord-Brabant,63.64,104.69
+21,Seasonal naive,Noord-Holland,53.39,80.54
+21,Seasonal naive,Overijssel,24.83,40.49
+21,Seasonal naive,Utrecht,36.22,55.79
+21,Seasonal naive,Zeeland,11.88,17.5
+21,Seasonal naive,Zuid-Holland,68.73,115.71
+21,Damped trend,Drenthe,13.44,19.46
+21,Damped trend,Flevoland,6.99,9.81
+21,Damped trend,Fryslân,12.82,17.37
+21,Damped trend,Gelderland,56.46,81.1
+21,Damped trend,Groningen,11.22,15.11
+21,Damped trend,Limburg,32.07,45.45
+21,Damped trend,Noord-Brabant,64.26,96.33
+21,Damped trend,Noord-Holland,54.54,76.34
+21,Damped trend,Overijssel,21.76,32.22
+21,Damped trend,Utrecht,35.29,54.05
+21,Damped trend,Zeeland,11.16,15.99
+21,Damped trend,Zuid-Holland,74.36,111.82
+21,LSTM,Drenthe,14.51,20.65
+21,LSTM,Flevoland,9.23,12.74
+21,LSTM,Fryslân,18.1,25.56
+21,LSTM,Gelderland,61.14,88.53
+21,LSTM,Groningen,11.18,14.82
+21,LSTM,Limburg,32.62,44.58
+21,LSTM,Noord-Brabant,82.9,126.9
+21,LSTM,Noord-Holland,61.97,82.49
+21,LSTM,Overijssel,54.46,75.87
+21,LSTM,Utrecht,35.74,49.67
+21,LSTM,Zeeland,24.83,33.85
+21,LSTM,Zuid-Holland,64.07,82.76
+28,Persistence,Drenthe,16.86,26.16
+28,Persistence,Flevoland,8.65,11.93
+28,Persistence,Fryslân,15.65,22.66
+28,Persistence,Gelderland,67.75,98.29
+28,Persistence,Groningen,15.06,21.28
+28,Persistence,Limburg,40.82,58.78
+28,Persistence,Noord-Brabant,80.92,122.46
+28,Persistence,Noord-Holland,69.25,97.14
+28,Persistence,Overijssel,29.62,42.7
+28,Persistence,Utrecht,41.79,62.01
+28,Persistence,Zeeland,13.51,19.36
+28,Persistence,Zuid-Holland,95.03,140.93
+28,Zevendaags gemiddelde,Drenthe,15.89,23.12
+28,Zevendaags gemiddelde,Flevoland,8.67,11.89
+28,Zevendaags gemiddelde,Fryslân,15.53,21.98
+28,Zevendaags gemiddelde,Gelderland,68.96,101.38
+28,Zevendaags gemiddelde,Groningen,14.09,19.84
+28,Zevendaags gemiddelde,Limburg,40.64,59.54
+28,Zevendaags gemiddelde,Noord-Brabant,78.36,118.88
+28,Zevendaags gemiddelde,Noord-Holland,66.86,94.29
+28,Zevendaags gemiddelde,Overijssel,30.22,45.72
+28,Zevendaags gemiddelde,Utrecht,42.31,61.4
+28,Zevendaags gemiddelde,Zeeland,12.94,18.08
+28,Zevendaags gemiddelde,Zuid-Holland,92.46,136.43
+28,Seasonal naive,Drenthe,15.58,24.97
+28,Seasonal naive,Flevoland,9.2,12.87
+28,Seasonal naive,Fryslân,16.15,23.9
+28,Seasonal naive,Gelderland,62.62,99.6
+28,Seasonal naive,Groningen,13.47,20.52
+28,Seasonal naive,Limburg,37.49,58.55
+28,Seasonal naive,Noord-Brabant,70.6,117.44
+28,Seasonal naive,Noord-Holland,60.88,91.65
+28,Seasonal naive,Overijssel,27.54,45.67
+28,Seasonal naive,Utrecht,40.66,63.1
+28,Seasonal naive,Zeeland,13.12,19.18
+28,Seasonal naive,Zuid-Holland,79.22,132.76
+28,Damped trend,Drenthe,14.79,21.3
+28,Damped trend,Flevoland,7.73,11.05
+28,Damped trend,Fryslân,14.2,19.48
+28,Damped trend,Gelderland,63.54,92.3
+28,Damped trend,Groningen,12.44,16.8
+28,Damped trend,Limburg,36.47,52.61
+28,Damped trend,Noord-Brabant,71.36,107.94
+28,Damped trend,Noord-Holland,61.72,86.74
+28,Damped trend,Overijssel,24.19,36.24
+28,Damped trend,Utrecht,39.88,62.0
+28,Damped trend,Zeeland,12.6,17.95
+28,Damped trend,Zuid-Holland,83.49,127.47
+28,LSTM,Drenthe,15.69,21.72
+28,LSTM,Flevoland,11.01,15.67
+28,LSTM,Fryslân,23.64,34.91
+28,LSTM,Gelderland,63.83,93.0
+28,LSTM,Groningen,11.48,15.09
+28,LSTM,Limburg,33.15,45.03
+28,LSTM,Noord-Brabant,96.03,152.0
+28,LSTM,Noord-Holland,64.61,86.15
+28,LSTM,Overijssel,79.84,114.33
+28,LSTM,Utrecht,39.41,54.64
+28,LSTM,Zeeland,35.19,48.3
+28,LSTM,Zuid-Holland,64.04,82.41

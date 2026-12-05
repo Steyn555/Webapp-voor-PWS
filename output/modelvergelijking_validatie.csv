@@ -1,0 +1,21 @@
+﻿Model,Horizon_dagen,MAE,RMSE,Nederland_MAE,Nederland_RMSE,Geselecteerd
+Persistence,7,60.77,105.9,646.81,919.1,False
+Zevendaags gemiddelde,7,62.1,105.4,695.35,939.96,False
+Seasonal naive,7,55.91,94.07,588.04,789.02,False
+Damped trend,7,52.96,93.06,558.71,786.3,True
+LSTM,7,56.71,96.44,589.3,816.23,False
+Persistence,14,75.32,131.42,830.55,1170.55,False
+Zevendaags gemiddelde,14,80.03,136.23,918.07,1244.8,False
+Seasonal naive,14,75.46,129.73,840.37,1150.27,False
+Damped trend,14,67.15,120.2,729.84,1042.98,True
+LSTM,14,70.82,121.29,747.4,1047.65,False
+Persistence,21,91.61,159.58,1031.68,1452.74,False
+Zevendaags gemiddelde,21,97.62,166.02,1131.78,1540.8,False
+Seasonal naive,21,94.03,162.07,1072.44,1479.1,False
+Damped trend,21,83.01,149.7,922.25,1335.94,True
+LSTM,21,86.32,148.74,919.5,1295.61,False
+Persistence,28,108.49,188.01,1236.3,1735.08,False
+Zevendaags gemiddelde,28,115.37,194.98,1341.46,1825.14,False
+Seasonal naive,28,112.69,192.87,1295.29,1785.42,False
+Damped trend,28,100.85,181.61,1137.04,1651.04,True
+LSTM,28,102.84,177.89,1089.8,1536.65,False

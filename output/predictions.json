@@ -1,0 +1,1921 @@
+{
+  "model_version": "1.0",
+  "historical_data_from": "2020-02-28",
+  "historical_data_until": "2023-03-31",
+  "historical_days": 1128,
+  "historical_demo": true,
+  "provinces": [
+    "Drenthe",
+    "Flevoland",
+    "Fryslân",
+    "Gelderland",
+    "Groningen",
+    "Limburg",
+    "Noord-Brabant",
+    "Noord-Holland",
+    "Overijssel",
+    "Utrecht",
+    "Zeeland",
+    "Zuid-Holland"
+  ],
+  "forecast_horizons": [
+    7,
+    14,
+    21,
+    28
+  ],
+  "disclaimer": "Deze voorspellingen zijn gebaseerd op historische COVID-19-meldingen van het RIVM tot en met 31 maart 2023. De gegevens zijn niet actueel en de voorspellingen vormen geen actuele verwachting van de virusverspreiding in Nederland.",
+  "models": {
+    "7": {
+      "model": "Damped trend",
+      "selection_basis": "Laagste gemiddelde provinciale MAE op de validatieperiode",
+      "model_params": {
+        "ma_window": 7,
+        "damping": 0.95
+      },
+      "validation_metrics": {
+        "MAE": 52.96,
+        "RMSE": 93.06,
+        "national_MAE": 558.71,
+        "national_RMSE": 786.3,
+        "empirical_mae_per_step_province_avg": [
+          44.66,
+          46.86,
+          49.23,
+          52.21,
+          55.51,
+          59.08,
+          63.14
+        ],
+        "empirical_mae_per_step_national": [
+          473.71,
+          496.52,
+          521.6,
+          553.17,
+          589.04,
+          619.52,
+          657.4
+        ],
+        "empirical_p90_abs_error_province": 131.92
+      },
+      "test_metrics": {
+        "MAE": 24.66,
+        "RMSE": 41.79,
+        "national_MAE": 256.37,
+        "national_RMSE": 348.04,
+        "per_province": {
+          "Drenthe": {
+            "MAE": 11.79,
+            "RMSE": 17.06
+          },
+          "Flevoland": {
+            "MAE": 5.62,
+            "RMSE": 7.55
+          },
+          "Fryslân": {
+            "MAE": 9.5,
+            "RMSE": 13.14
+          },
+          "Gelderland": {
+            "MAE": 39.26,
+            "RMSE": 53.3
+          },
+          "Groningen": {
+            "MAE": 9.39,
+            "RMSE": 12.62
+          },
+          "Limburg": {
+            "MAE": 23.18,
+            "RMSE": 32.23
+          },
+          "Noord-Brabant": {
+            "MAE": 49.42,
+            "RMSE": 72.44
+          },
+          "Noord-Holland": {
+            "MAE": 40.8,
+            "RMSE": 55.17
+          },
+          "Overijssel": {
+            "MAE": 16.72,
+            "RMSE": 23.28
+          },
+          "Utrecht": {
+            "MAE": 25.55,
+            "RMSE": 35.77
+          },
+          "Zeeland": {
+            "MAE": 8.6,
+            "RMSE": 11.54
+          },
+          "Zuid-Holland": {
+            "MAE": 56.11,
+            "RMSE": 78.42
+          }
+        }
+      },
+      "empirical_error_margin": {
+        "note": "Empirische gemiddelde fout (MAE) uit historische validatiebacktests; dit is geen statistisch betrouwbaarheidsinterval.",
+        "province_mae_per_step": [
+          44.66,
+          46.86,
+          49.23,
+          52.21,
+          55.51,
+          59.08,
+          63.14
+        ],
+        "national_mae_per_step": [
+          473.71,
+          496.52,
+          521.6,
+          553.17,
+          589.04,
+          619.52,
+          657.4
+        ],
+        "province_p90_abs_error": 131.92
+      },
+      "note_on_differences": "Verschil t.o.v. Persistence op testset: +20.7%. Het geselecteerde model scoort merkbaar beter dan Persistence.",
+      "forecast": [
+        {
+          "date": "2023-04-01",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 5,
+            "Fryslân": 10,
+            "Gelderland": 35,
+            "Groningen": 6,
+            "Limburg": 12,
+            "Noord-Brabant": 19,
+            "Noord-Holland": 30,
+            "Overijssel": 10,
+            "Utrecht": 16,
+            "Zeeland": 3,
+            "Zuid-Holland": 54
+          },
+          "national_total": 205
+        },
+        {
+          "date": "2023-04-02",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 33,
+            "Groningen": 6,
+            "Limburg": 11,
+            "Noord-Brabant": 17,
+            "Noord-Holland": 27,
+            "Overijssel": 9,
+            "Utrecht": 13,
+            "Zeeland": 2,
+            "Zuid-Holland": 51
+          },
+          "national_total": 188
+        },
+        {
+          "date": "2023-04-03",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 32,
+            "Groningen": 5,
+            "Limburg": 10,
+            "Noord-Brabant": 15,
+            "Noord-Holland": 24,
+            "Overijssel": 8,
+            "Utrecht": 11,
+            "Zeeland": 1,
+            "Zuid-Holland": 49
+          },
+          "national_total": 174
+        },
+        {
+          "date": "2023-04-04",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 4,
+            "Fryslân": 9,
+            "Gelderland": 31,
+            "Groningen": 5,
+            "Limburg": 9,
+            "Noord-Brabant": 13,
+            "Noord-Holland": 22,
+            "Overijssel": 7,
+            "Utrecht": 9,
+            "Zeeland": 0,
+            "Zuid-Holland": 46
+          },
+          "national_total": 159
+        },
+        {
+          "date": "2023-04-05",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 30,
+            "Groningen": 5,
+            "Limburg": 9,
+            "Noord-Brabant": 11,
+            "Noord-Holland": 19,
+            "Overijssel": 6,
+            "Utrecht": 7,
+            "Zeeland": 0,
+            "Zuid-Holland": 44
+          },
+          "national_total": 147
+        },
+        {
+          "date": "2023-04-06",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 28,
+            "Groningen": 4,
+            "Limburg": 8,
+            "Noord-Brabant": 9,
+            "Noord-Holland": 17,
+            "Overijssel": 6,
+            "Utrecht": 5,
+            "Zeeland": 0,
+            "Zuid-Holland": 42
+          },
+          "national_total": 135
+        },
+        {
+          "date": "2023-04-07",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 27,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 8,
+            "Noord-Holland": 15,
+            "Overijssel": 5,
+            "Utrecht": 3,
+            "Zeeland": 0,
+            "Zuid-Holland": 40
+          },
+          "national_total": 125
+        }
+      ]
+    },
+    "14": {
+      "model": "Damped trend",
+      "selection_basis": "Laagste gemiddelde provinciale MAE op de validatieperiode",
+      "model_params": {
+        "ma_window": 7,
+        "damping": 0.9
+      },
+      "validation_metrics": {
+        "MAE": 67.15,
+        "RMSE": 120.2,
+        "national_MAE": 729.84,
+        "national_RMSE": 1042.98,
+        "empirical_mae_per_step_province_avg": [
+          43.67,
+          46.22,
+          49.02,
+          51.76,
+          54.68,
+          58.74,
+          63.08,
+          68.32,
+          72.83,
+          77.51,
+          81.64,
+          85.77,
+          90.68,
+          96.12
+        ],
+        "empirical_mae_per_step_national": [
+          459.4,
+          487.36,
+          517.67,
+          547.95,
+          580.15,
+          622.12,
+          675.07,
+          741.26,
+          800.36,
+          853.45,
+          898.75,
+          944.74,
+          1009.06,
+          1080.42
+        ],
+        "empirical_p90_abs_error_province": 169.88
+      },
+      "test_metrics": {
+        "MAE": 28.89,
+        "RMSE": 50.04,
+        "national_MAE": 308.44,
+        "national_RMSE": 432.19,
+        "per_province": {
+          "Drenthe": {
+            "MAE": 12.62,
+            "RMSE": 18.06
+          },
+          "Flevoland": {
+            "MAE": 6.25,
+            "RMSE": 8.47
+          },
+          "Fryslân": {
+            "MAE": 11.14,
+            "RMSE": 14.99
+          },
+          "Gelderland": {
+            "MAE": 48.21,
+            "RMSE": 67.17
+          },
+          "Groningen": {
+            "MAE": 10.14,
+            "RMSE": 13.6
+          },
+          "Limburg": {
+            "MAE": 27.73,
+            "RMSE": 38.08
+          },
+          "Noord-Brabant": {
+            "MAE": 58.24,
+            "RMSE": 85.01
+          },
+          "Noord-Holland": {
+            "MAE": 47.53,
+            "RMSE": 64.88
+          },
+          "Overijssel": {
+            "MAE": 19.34,
+            "RMSE": 27.95
+          },
+          "Utrecht": {
+            "MAE": 30.25,
+            "RMSE": 44.76
+          },
+          "Zeeland": {
+            "MAE": 9.83,
+            "RMSE": 13.66
+          },
+          "Zuid-Holland": {
+            "MAE": 65.42,
+            "RMSE": 94.18
+          }
+        }
+      },
+      "empirical_error_margin": {
+        "note": "Empirische gemiddelde fout (MAE) uit historische validatiebacktests; dit is geen statistisch betrouwbaarheidsinterval.",
+        "province_mae_per_step": [
+          43.67,
+          46.22,
+          49.02,
+          51.76,
+          54.68,
+          58.74,
+          63.08,
+          68.32,
+          72.83,
+          77.51,
+          81.64,
+          85.77,
+          90.68,
+          96.12
+        ],
+        "national_mae_per_step": [
+          459.4,
+          487.36,
+          517.67,
+          547.95,
+          580.15,
+          622.12,
+          675.07,
+          741.26,
+          800.36,
+          853.45,
+          898.75,
+          944.74,
+          1009.06,
+          1080.42
+        ],
+        "province_p90_abs_error": 169.88
+      },
+      "note_on_differences": "Verschil t.o.v. Persistence op testset: +16.9%. Het geselecteerde model scoort merkbaar beter dan Persistence.",
+      "forecast": [
+        {
+          "date": "2023-04-01",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 5,
+            "Fryslân": 10,
+            "Gelderland": 35,
+            "Groningen": 6,
+            "Limburg": 12,
+            "Noord-Brabant": 20,
+            "Noord-Holland": 30,
+            "Overijssel": 10,
+            "Utrecht": 16,
+            "Zeeland": 3,
+            "Zuid-Holland": 54
+          },
+          "national_total": 206
+        },
+        {
+          "date": "2023-04-02",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 34,
+            "Groningen": 6,
+            "Limburg": 11,
+            "Noord-Brabant": 18,
+            "Noord-Holland": 27,
+            "Overijssel": 9,
+            "Utrecht": 14,
+            "Zeeland": 2,
+            "Zuid-Holland": 52
+          },
+          "national_total": 192
+        },
+        {
+          "date": "2023-04-03",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 32,
+            "Groningen": 5,
+            "Limburg": 11,
+            "Noord-Brabant": 16,
+            "Noord-Holland": 25,
+            "Overijssel": 8,
+            "Utrecht": 12,
+            "Zeeland": 2,
+            "Zuid-Holland": 50
+          },
+          "national_total": 180
+        },
+        {
+          "date": "2023-04-04",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 31,
+            "Groningen": 5,
+            "Limburg": 10,
+            "Noord-Brabant": 14,
+            "Noord-Holland": 23,
+            "Overijssel": 8,
+            "Utrecht": 10,
+            "Zeeland": 1,
+            "Zuid-Holland": 48
+          },
+          "national_total": 169
+        },
+        {
+          "date": "2023-04-05",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 4,
+            "Fryslân": 9,
+            "Gelderland": 30,
+            "Groningen": 5,
+            "Limburg": 9,
+            "Noord-Brabant": 13,
+            "Noord-Holland": 21,
+            "Overijssel": 7,
+            "Utrecht": 9,
+            "Zeeland": 0,
+            "Zuid-Holland": 46
+          },
+          "national_total": 157
+        },
+        {
+          "date": "2023-04-06",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 30,
+            "Groningen": 5,
+            "Limburg": 9,
+            "Noord-Brabant": 11,
+            "Noord-Holland": 20,
+            "Overijssel": 7,
+            "Utrecht": 7,
+            "Zeeland": 0,
+            "Zuid-Holland": 44
+          },
+          "national_total": 149
+        },
+        {
+          "date": "2023-04-07",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 29,
+            "Groningen": 5,
+            "Limburg": 8,
+            "Noord-Brabant": 10,
+            "Noord-Holland": 18,
+            "Overijssel": 6,
+            "Utrecht": 6,
+            "Zeeland": 0,
+            "Zuid-Holland": 43
+          },
+          "national_total": 141
+        },
+        {
+          "date": "2023-04-08",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 28,
+            "Groningen": 4,
+            "Limburg": 8,
+            "Noord-Brabant": 9,
+            "Noord-Holland": 17,
+            "Overijssel": 6,
+            "Utrecht": 5,
+            "Zeeland": 0,
+            "Zuid-Holland": 42
+          },
+          "national_total": 135
+        },
+        {
+          "date": "2023-04-09",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 28,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 8,
+            "Noord-Holland": 16,
+            "Overijssel": 5,
+            "Utrecht": 4,
+            "Zeeland": 0,
+            "Zuid-Holland": 41
+          },
+          "national_total": 129
+        },
+        {
+          "date": "2023-04-10",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 27,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 7,
+            "Noord-Holland": 15,
+            "Overijssel": 5,
+            "Utrecht": 3,
+            "Zeeland": 0,
+            "Zuid-Holland": 40
+          },
+          "national_total": 124
+        },
+        {
+          "date": "2023-04-11",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 27,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 6,
+            "Noord-Holland": 14,
+            "Overijssel": 5,
+            "Utrecht": 2,
+            "Zeeland": 0,
+            "Zuid-Holland": 39
+          },
+          "national_total": 120
+        },
+        {
+          "date": "2023-04-12",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 26,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 6,
+            "Noord-Holland": 13,
+            "Overijssel": 4,
+            "Utrecht": 1,
+            "Zeeland": 0,
+            "Zuid-Holland": 38
+          },
+          "national_total": 114
+        },
+        {
+          "date": "2023-04-13",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 26,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 5,
+            "Noord-Holland": 12,
+            "Overijssel": 4,
+            "Utrecht": 1,
+            "Zeeland": 0,
+            "Zuid-Holland": 37
+          },
+          "national_total": 110
+        },
+        {
+          "date": "2023-04-14",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 25,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 5,
+            "Noord-Holland": 11,
+            "Overijssel": 4,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 36
+          },
+          "national_total": 106
+        }
+      ]
+    },
+    "21": {
+      "model": "Damped trend",
+      "selection_basis": "Laagste gemiddelde provinciale MAE op de validatieperiode",
+      "model_params": {
+        "ma_window": 7,
+        "damping": 0.9
+      },
+      "validation_metrics": {
+        "MAE": 83.01,
+        "RMSE": 149.7,
+        "national_MAE": 922.25,
+        "national_RMSE": 1335.94,
+        "empirical_mae_per_step_province_avg": [
+          43.4,
+          45.7,
+          48.23,
+          50.88,
+          53.57,
+          57.4,
+          61.45,
+          66.42,
+          70.89,
+          75.49,
+          79.64,
+          83.53,
+          88.81,
+          94.75,
+          100.92,
+          106.84,
+          112.66,
+          117.67,
+          122.39,
+          128.27,
+          134.3
+        ],
+        "empirical_mae_per_step_national": [
+          454.77,
+          479.8,
+          506.34,
+          536.09,
+          564.52,
+          603.06,
+          653.44,
+          717.12,
+          776.01,
+          827.13,
+          872.81,
+          914.79,
+          984.1,
+          1062.65,
+          1139.39,
+          1210.41,
+          1284.36,
+          1345.28,
+          1403.1,
+          1478.59,
+          1553.53
+        ],
+        "empirical_p90_abs_error_province": 216.78
+      },
+      "test_metrics": {
+        "MAE": 32.86,
+        "RMSE": 58.79,
+        "national_MAE": 357.17,
+        "national_RMSE": 521.51,
+        "per_province": {
+          "Drenthe": {
+            "MAE": 13.44,
+            "RMSE": 19.46
+          },
+          "Flevoland": {
+            "MAE": 6.99,
+            "RMSE": 9.81
+          },
+          "Fryslân": {
+            "MAE": 12.82,
+            "RMSE": 17.37
+          },
+          "Gelderland": {
+            "MAE": 56.46,
+            "RMSE": 81.1
+          },
+          "Groningen": {
+            "MAE": 11.22,
+            "RMSE": 15.11
+          },
+          "Limburg": {
+            "MAE": 32.07,
+            "RMSE": 45.45
+          },
+          "Noord-Brabant": {
+            "MAE": 64.26,
+            "RMSE": 96.33
+          },
+          "Noord-Holland": {
+            "MAE": 54.54,
+            "RMSE": 76.34
+          },
+          "Overijssel": {
+            "MAE": 21.76,
+            "RMSE": 32.22
+          },
+          "Utrecht": {
+            "MAE": 35.29,
+            "RMSE": 54.05
+          },
+          "Zeeland": {
+            "MAE": 11.16,
+            "RMSE": 15.99
+          },
+          "Zuid-Holland": {
+            "MAE": 74.36,
+            "RMSE": 111.82
+          }
+        }
+      },
+      "empirical_error_margin": {
+        "note": "Empirische gemiddelde fout (MAE) uit historische validatiebacktests; dit is geen statistisch betrouwbaarheidsinterval.",
+        "province_mae_per_step": [
+          43.4,
+          45.7,
+          48.23,
+          50.88,
+          53.57,
+          57.4,
+          61.45,
+          66.42,
+          70.89,
+          75.49,
+          79.64,
+          83.53,
+          88.81,
+          94.75,
+          100.92,
+          106.84,
+          112.66,
+          117.67,
+          122.39,
+          128.27,
+          134.3
+        ],
+        "national_mae_per_step": [
+          454.77,
+          479.8,
+          506.34,
+          536.09,
+          564.52,
+          603.06,
+          653.44,
+          717.12,
+          776.01,
+          827.13,
+          872.81,
+          914.79,
+          984.1,
+          1062.65,
+          1139.39,
+          1210.41,
+          1284.36,
+          1345.28,
+          1403.1,
+          1478.59,
+          1553.53
+        ],
+        "province_p90_abs_error": 216.78
+      },
+      "note_on_differences": "Verschil t.o.v. Persistence op testset: +14.2%. Het geselecteerde model scoort merkbaar beter dan Persistence.",
+      "forecast": [
+        {
+          "date": "2023-04-01",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 5,
+            "Fryslân": 10,
+            "Gelderland": 35,
+            "Groningen": 6,
+            "Limburg": 12,
+            "Noord-Brabant": 20,
+            "Noord-Holland": 30,
+            "Overijssel": 10,
+            "Utrecht": 16,
+            "Zeeland": 3,
+            "Zuid-Holland": 54
+          },
+          "national_total": 206
+        },
+        {
+          "date": "2023-04-02",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 34,
+            "Groningen": 6,
+            "Limburg": 11,
+            "Noord-Brabant": 18,
+            "Noord-Holland": 27,
+            "Overijssel": 9,
+            "Utrecht": 14,
+            "Zeeland": 2,
+            "Zuid-Holland": 52
+          },
+          "national_total": 192
+        },
+        {
+          "date": "2023-04-03",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 32,
+            "Groningen": 5,
+            "Limburg": 11,
+            "Noord-Brabant": 16,
+            "Noord-Holland": 25,
+            "Overijssel": 8,
+            "Utrecht": 12,
+            "Zeeland": 2,
+            "Zuid-Holland": 50
+          },
+          "national_total": 180
+        },
+        {
+          "date": "2023-04-04",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 31,
+            "Groningen": 5,
+            "Limburg": 10,
+            "Noord-Brabant": 14,
+            "Noord-Holland": 23,
+            "Overijssel": 8,
+            "Utrecht": 10,
+            "Zeeland": 1,
+            "Zuid-Holland": 48
+          },
+          "national_total": 169
+        },
+        {
+          "date": "2023-04-05",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 4,
+            "Fryslân": 9,
+            "Gelderland": 30,
+            "Groningen": 5,
+            "Limburg": 9,
+            "Noord-Brabant": 13,
+            "Noord-Holland": 21,
+            "Overijssel": 7,
+            "Utrecht": 9,
+            "Zeeland": 0,
+            "Zuid-Holland": 46
+          },
+          "national_total": 157
+        },
+        {
+          "date": "2023-04-06",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 30,
+            "Groningen": 5,
+            "Limburg": 9,
+            "Noord-Brabant": 11,
+            "Noord-Holland": 20,
+            "Overijssel": 7,
+            "Utrecht": 7,
+            "Zeeland": 0,
+            "Zuid-Holland": 44
+          },
+          "national_total": 149
+        },
+        {
+          "date": "2023-04-07",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 29,
+            "Groningen": 5,
+            "Limburg": 8,
+            "Noord-Brabant": 10,
+            "Noord-Holland": 18,
+            "Overijssel": 6,
+            "Utrecht": 6,
+            "Zeeland": 0,
+            "Zuid-Holland": 43
+          },
+          "national_total": 141
+        },
+        {
+          "date": "2023-04-08",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 28,
+            "Groningen": 4,
+            "Limburg": 8,
+            "Noord-Brabant": 9,
+            "Noord-Holland": 17,
+            "Overijssel": 6,
+            "Utrecht": 5,
+            "Zeeland": 0,
+            "Zuid-Holland": 42
+          },
+          "national_total": 135
+        },
+        {
+          "date": "2023-04-09",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 28,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 8,
+            "Noord-Holland": 16,
+            "Overijssel": 5,
+            "Utrecht": 4,
+            "Zeeland": 0,
+            "Zuid-Holland": 41
+          },
+          "national_total": 129
+        },
+        {
+          "date": "2023-04-10",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 27,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 7,
+            "Noord-Holland": 15,
+            "Overijssel": 5,
+            "Utrecht": 3,
+            "Zeeland": 0,
+            "Zuid-Holland": 40
+          },
+          "national_total": 124
+        },
+        {
+          "date": "2023-04-11",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 27,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 6,
+            "Noord-Holland": 14,
+            "Overijssel": 5,
+            "Utrecht": 2,
+            "Zeeland": 0,
+            "Zuid-Holland": 39
+          },
+          "national_total": 120
+        },
+        {
+          "date": "2023-04-12",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 26,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 6,
+            "Noord-Holland": 13,
+            "Overijssel": 4,
+            "Utrecht": 1,
+            "Zeeland": 0,
+            "Zuid-Holland": 38
+          },
+          "national_total": 114
+        },
+        {
+          "date": "2023-04-13",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 26,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 5,
+            "Noord-Holland": 12,
+            "Overijssel": 4,
+            "Utrecht": 1,
+            "Zeeland": 0,
+            "Zuid-Holland": 37
+          },
+          "national_total": 110
+        },
+        {
+          "date": "2023-04-14",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 25,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 5,
+            "Noord-Holland": 11,
+            "Overijssel": 4,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 36
+          },
+          "national_total": 106
+        },
+        {
+          "date": "2023-04-15",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 25,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 4,
+            "Noord-Holland": 11,
+            "Overijssel": 4,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 36
+          },
+          "national_total": 105
+        },
+        {
+          "date": "2023-04-16",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 25,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 4,
+            "Noord-Holland": 10,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 35
+          },
+          "national_total": 101
+        },
+        {
+          "date": "2023-04-17",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 25,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 3,
+            "Noord-Holland": 10,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 35
+          },
+          "national_total": 100
+        },
+        {
+          "date": "2023-04-18",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 24,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 3,
+            "Noord-Holland": 9,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 34
+          },
+          "national_total": 95
+        },
+        {
+          "date": "2023-04-19",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 24,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 2,
+            "Noord-Holland": 9,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 34
+          },
+          "national_total": 94
+        },
+        {
+          "date": "2023-04-20",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 24,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 2,
+            "Noord-Holland": 8,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 34
+          },
+          "national_total": 93
+        },
+        {
+          "date": "2023-04-21",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 24,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 2,
+            "Noord-Holland": 8,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 33
+          },
+          "national_total": 92
+        }
+      ]
+    },
+    "28": {
+      "model": "Damped trend",
+      "selection_basis": "Laagste gemiddelde provinciale MAE op de validatieperiode",
+      "model_params": {
+        "ma_window": 7,
+        "damping": 0.9
+      },
+      "validation_metrics": {
+        "MAE": 100.85,
+        "RMSE": 181.61,
+        "national_MAE": 1137.04,
+        "national_RMSE": 1651.04,
+        "empirical_mae_per_step_province_avg": [
+          44.05,
+          46.18,
+          48.75,
+          51.55,
+          54.39,
+          57.91,
+          61.73,
+          66.27,
+          70.31,
+          74.44,
+          78.53,
+          82.45,
+          87.3,
+          92.81,
+          98.64,
+          104.44,
+          110.08,
+          115.16,
+          119.93,
+          126.05,
+          132.46,
+          139.22,
+          145.47,
+          151.92,
+          157.37,
+          162.22,
+          169.05,
+          175.08
+        ],
+        "empirical_mae_per_step_national": [
+          460.57,
+          483.43,
+          509.25,
+          541.71,
+          572.63,
+          607.58,
+          655.29,
+          714.17,
+          768.14,
+          813.51,
+          857.47,
+          898.34,
+          962.52,
+          1036.19,
+          1108.83,
+          1178.51,
+          1250.66,
+          1312.08,
+          1370.72,
+          1449.03,
+          1528.56,
+          1608.76,
+          1681.17,
+          1754.09,
+          1815.99,
+          1882.67,
+          1967.94,
+          2047.2
+        ],
+        "empirical_p90_abs_error_province": 272.42
+      },
+      "test_metrics": {
+        "MAE": 36.87,
+        "RMSE": 66.73,
+        "national_MAE": 406.66,
+        "national_RMSE": 602.23,
+        "per_province": {
+          "Drenthe": {
+            "MAE": 14.79,
+            "RMSE": 21.3
+          },
+          "Flevoland": {
+            "MAE": 7.73,
+            "RMSE": 11.05
+          },
+          "Fryslân": {
+            "MAE": 14.2,
+            "RMSE": 19.48
+          },
+          "Gelderland": {
+            "MAE": 63.54,
+            "RMSE": 92.3
+          },
+          "Groningen": {
+            "MAE": 12.44,
+            "RMSE": 16.8
+          },
+          "Limburg": {
+            "MAE": 36.47,
+            "RMSE": 52.61
+          },
+          "Noord-Brabant": {
+            "MAE": 71.36,
+            "RMSE": 107.94
+          },
+          "Noord-Holland": {
+            "MAE": 61.72,
+            "RMSE": 86.74
+          },
+          "Overijssel": {
+            "MAE": 24.19,
+            "RMSE": 36.24
+          },
+          "Utrecht": {
+            "MAE": 39.88,
+            "RMSE": 62.0
+          },
+          "Zeeland": {
+            "MAE": 12.6,
+            "RMSE": 17.95
+          },
+          "Zuid-Holland": {
+            "MAE": 83.49,
+            "RMSE": 127.47
+          }
+        }
+      },
+      "empirical_error_margin": {
+        "note": "Empirische gemiddelde fout (MAE) uit historische validatiebacktests; dit is geen statistisch betrouwbaarheidsinterval.",
+        "province_mae_per_step": [
+          44.05,
+          46.18,
+          48.75,
+          51.55,
+          54.39,
+          57.91,
+          61.73,
+          66.27,
+          70.31,
+          74.44,
+          78.53,
+          82.45,
+          87.3,
+          92.81,
+          98.64,
+          104.44,
+          110.08,
+          115.16,
+          119.93,
+          126.05,
+          132.46,
+          139.22,
+          145.47,
+          151.92,
+          157.37,
+          162.22,
+          169.05,
+          175.08
+        ],
+        "national_mae_per_step": [
+          460.57,
+          483.43,
+          509.25,
+          541.71,
+          572.63,
+          607.58,
+          655.29,
+          714.17,
+          768.14,
+          813.51,
+          857.47,
+          898.34,
+          962.52,
+          1036.19,
+          1108.83,
+          1178.51,
+          1250.66,
+          1312.08,
+          1370.72,
+          1449.03,
+          1528.56,
+          1608.76,
+          1681.17,
+          1754.09,
+          1815.99,
+          1882.67,
+          1967.94,
+          2047.2
+        ],
+        "province_p90_abs_error": 272.42
+      },
+      "note_on_differences": "Verschil t.o.v. Persistence op testset: +10.6%. Het geselecteerde model scoort merkbaar beter dan Persistence.",
+      "forecast": [
+        {
+          "date": "2023-04-01",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 5,
+            "Fryslân": 10,
+            "Gelderland": 35,
+            "Groningen": 6,
+            "Limburg": 12,
+            "Noord-Brabant": 20,
+            "Noord-Holland": 30,
+            "Overijssel": 10,
+            "Utrecht": 16,
+            "Zeeland": 3,
+            "Zuid-Holland": 54
+          },
+          "national_total": 206
+        },
+        {
+          "date": "2023-04-02",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 34,
+            "Groningen": 6,
+            "Limburg": 11,
+            "Noord-Brabant": 18,
+            "Noord-Holland": 27,
+            "Overijssel": 9,
+            "Utrecht": 14,
+            "Zeeland": 2,
+            "Zuid-Holland": 52
+          },
+          "national_total": 192
+        },
+        {
+          "date": "2023-04-03",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 32,
+            "Groningen": 5,
+            "Limburg": 11,
+            "Noord-Brabant": 16,
+            "Noord-Holland": 25,
+            "Overijssel": 8,
+            "Utrecht": 12,
+            "Zeeland": 2,
+            "Zuid-Holland": 50
+          },
+          "national_total": 180
+        },
+        {
+          "date": "2023-04-04",
+          "values": {
+            "Drenthe": 5,
+            "Flevoland": 4,
+            "Fryslân": 10,
+            "Gelderland": 31,
+            "Groningen": 5,
+            "Limburg": 10,
+            "Noord-Brabant": 14,
+            "Noord-Holland": 23,
+            "Overijssel": 8,
+            "Utrecht": 10,
+            "Zeeland": 1,
+            "Zuid-Holland": 48
+          },
+          "national_total": 169
+        },
+        {
+          "date": "2023-04-05",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 4,
+            "Fryslân": 9,
+            "Gelderland": 30,
+            "Groningen": 5,
+            "Limburg": 9,
+            "Noord-Brabant": 13,
+            "Noord-Holland": 21,
+            "Overijssel": 7,
+            "Utrecht": 9,
+            "Zeeland": 0,
+            "Zuid-Holland": 46
+          },
+          "national_total": 157
+        },
+        {
+          "date": "2023-04-06",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 30,
+            "Groningen": 5,
+            "Limburg": 9,
+            "Noord-Brabant": 11,
+            "Noord-Holland": 20,
+            "Overijssel": 7,
+            "Utrecht": 7,
+            "Zeeland": 0,
+            "Zuid-Holland": 44
+          },
+          "national_total": 149
+        },
+        {
+          "date": "2023-04-07",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 29,
+            "Groningen": 5,
+            "Limburg": 8,
+            "Noord-Brabant": 10,
+            "Noord-Holland": 18,
+            "Overijssel": 6,
+            "Utrecht": 6,
+            "Zeeland": 0,
+            "Zuid-Holland": 43
+          },
+          "national_total": 141
+        },
+        {
+          "date": "2023-04-08",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 28,
+            "Groningen": 4,
+            "Limburg": 8,
+            "Noord-Brabant": 9,
+            "Noord-Holland": 17,
+            "Overijssel": 6,
+            "Utrecht": 5,
+            "Zeeland": 0,
+            "Zuid-Holland": 42
+          },
+          "national_total": 135
+        },
+        {
+          "date": "2023-04-09",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 28,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 8,
+            "Noord-Holland": 16,
+            "Overijssel": 5,
+            "Utrecht": 4,
+            "Zeeland": 0,
+            "Zuid-Holland": 41
+          },
+          "national_total": 129
+        },
+        {
+          "date": "2023-04-10",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 27,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 7,
+            "Noord-Holland": 15,
+            "Overijssel": 5,
+            "Utrecht": 3,
+            "Zeeland": 0,
+            "Zuid-Holland": 40
+          },
+          "national_total": 124
+        },
+        {
+          "date": "2023-04-11",
+          "values": {
+            "Drenthe": 4,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 27,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 6,
+            "Noord-Holland": 14,
+            "Overijssel": 5,
+            "Utrecht": 2,
+            "Zeeland": 0,
+            "Zuid-Holland": 39
+          },
+          "national_total": 120
+        },
+        {
+          "date": "2023-04-12",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 26,
+            "Groningen": 4,
+            "Limburg": 7,
+            "Noord-Brabant": 6,
+            "Noord-Holland": 13,
+            "Overijssel": 4,
+            "Utrecht": 1,
+            "Zeeland": 0,
+            "Zuid-Holland": 38
+          },
+          "national_total": 114
+        },
+        {
+          "date": "2023-04-13",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 26,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 5,
+            "Noord-Holland": 12,
+            "Overijssel": 4,
+            "Utrecht": 1,
+            "Zeeland": 0,
+            "Zuid-Holland": 37
+          },
+          "national_total": 110
+        },
+        {
+          "date": "2023-04-14",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 25,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 5,
+            "Noord-Holland": 11,
+            "Overijssel": 4,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 36
+          },
+          "national_total": 106
+        },
+        {
+          "date": "2023-04-15",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 3,
+            "Fryslân": 9,
+            "Gelderland": 25,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 4,
+            "Noord-Holland": 11,
+            "Overijssel": 4,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 36
+          },
+          "national_total": 105
+        },
+        {
+          "date": "2023-04-16",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 25,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 4,
+            "Noord-Holland": 10,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 35
+          },
+          "national_total": 101
+        },
+        {
+          "date": "2023-04-17",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 25,
+            "Groningen": 4,
+            "Limburg": 6,
+            "Noord-Brabant": 3,
+            "Noord-Holland": 10,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 35
+          },
+          "national_total": 100
+        },
+        {
+          "date": "2023-04-18",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 24,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 3,
+            "Noord-Holland": 9,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 34
+          },
+          "national_total": 95
+        },
+        {
+          "date": "2023-04-19",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 24,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 2,
+            "Noord-Holland": 9,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 34
+          },
+          "national_total": 94
+        },
+        {
+          "date": "2023-04-20",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 24,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 2,
+            "Noord-Holland": 8,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 34
+          },
+          "national_total": 93
+        },
+        {
+          "date": "2023-04-21",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 24,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 2,
+            "Noord-Holland": 8,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 33
+          },
+          "national_total": 92
+        },
+        {
+          "date": "2023-04-22",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 24,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 2,
+            "Noord-Holland": 8,
+            "Overijssel": 3,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 33
+          },
+          "national_total": 92
+        },
+        {
+          "date": "2023-04-23",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 23,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 1,
+            "Noord-Holland": 7,
+            "Overijssel": 2,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 33
+          },
+          "national_total": 88
+        },
+        {
+          "date": "2023-04-24",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 23,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 1,
+            "Noord-Holland": 7,
+            "Overijssel": 2,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 33
+          },
+          "national_total": 88
+        },
+        {
+          "date": "2023-04-25",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 23,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 1,
+            "Noord-Holland": 7,
+            "Overijssel": 2,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 32
+          },
+          "national_total": 87
+        },
+        {
+          "date": "2023-04-26",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 23,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 1,
+            "Noord-Holland": 7,
+            "Overijssel": 2,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 32
+          },
+          "national_total": 87
+        },
+        {
+          "date": "2023-04-27",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 23,
+            "Groningen": 3,
+            "Limburg": 5,
+            "Noord-Brabant": 1,
+            "Noord-Holland": 7,
+            "Overijssel": 2,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 32
+          },
+          "national_total": 87
+        },
+        {
+          "date": "2023-04-28",
+          "values": {
+            "Drenthe": 3,
+            "Flevoland": 2,
+            "Fryslân": 9,
+            "Gelderland": 23,
+            "Groningen": 3,
+            "Limburg": 4,
+            "Noord-Brabant": 1,
+            "Noord-Holland": 6,
+            "Overijssel": 2,
+            "Utrecht": 0,
+            "Zeeland": 0,
+            "Zuid-Holland": 32
+          },
+          "national_total": 85
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "De gegevens zijn afkomstig van historische RIVM-meldingen (gemelde positieve tests, niet alle daadwerkelijke besmettingen).",
+    "De gegevens worden sinds 1 april 2023 niet meer bijgewerkt.",
+    "De voorspellingen zijn een historische modeldemonstratie en geen actuele besmettingscijfers.",
+    "De onzekerheid neemt toe naarmate verder vooruit wordt voorspeld.",
+    "Sinds voorjaar 2022 verviel het GGD-bevestigingstestbeleid na een zelftest, waardoor meldingen sterk daalden."
+  ]
+}

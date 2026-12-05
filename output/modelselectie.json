@@ -1,0 +1,511 @@
+{
+  "historical_data_from": "2020-02-28",
+  "historical_data_until": "2023-03-31",
+  "total_days": 1128,
+  "split": {
+    "train_end_date": "2022-04-26",
+    "validation_end_date": "2022-10-12"
+  },
+  "horizons": {
+    "7": {
+      "model": "Damped trend",
+      "selection_criterion": "laagste_validatie_MAE",
+      "damped_trend_params": {
+        "ma_window": 7,
+        "damping": 0.95
+      },
+      "all_damped_trend_tuned_params": {
+        "ma_window": 7,
+        "damping": 0.95
+      },
+      "validation_metrics": {
+        "MAE": 52.96,
+        "RMSE": 93.06,
+        "national_MAE": 558.71,
+        "national_RMSE": 786.3,
+        "empirical_mae_per_step_province_avg": [
+          44.66,
+          46.86,
+          49.23,
+          52.21,
+          55.51,
+          59.08,
+          63.14
+        ],
+        "empirical_mae_per_step_national": [
+          473.71,
+          496.52,
+          521.6,
+          553.17,
+          589.04,
+          619.52,
+          657.4
+        ],
+        "empirical_p90_abs_error_province": 131.92
+      },
+      "test_metrics": {
+        "MAE": 24.66,
+        "RMSE": 41.79,
+        "national_MAE": 256.37,
+        "national_RMSE": 348.04,
+        "per_province": {
+          "Drenthe": {
+            "MAE": 11.79,
+            "RMSE": 17.06
+          },
+          "Flevoland": {
+            "MAE": 5.62,
+            "RMSE": 7.55
+          },
+          "Fryslân": {
+            "MAE": 9.5,
+            "RMSE": 13.14
+          },
+          "Gelderland": {
+            "MAE": 39.26,
+            "RMSE": 53.3
+          },
+          "Groningen": {
+            "MAE": 9.39,
+            "RMSE": 12.62
+          },
+          "Limburg": {
+            "MAE": 23.18,
+            "RMSE": 32.23
+          },
+          "Noord-Brabant": {
+            "MAE": 49.42,
+            "RMSE": 72.44
+          },
+          "Noord-Holland": {
+            "MAE": 40.8,
+            "RMSE": 55.17
+          },
+          "Overijssel": {
+            "MAE": 16.72,
+            "RMSE": 23.28
+          },
+          "Utrecht": {
+            "MAE": 25.55,
+            "RMSE": 35.77
+          },
+          "Zeeland": {
+            "MAE": 8.6,
+            "RMSE": 11.54
+          },
+          "Zuid-Holland": {
+            "MAE": 56.11,
+            "RMSE": 78.42
+          }
+        }
+      },
+      "note_on_differences": "Verschil t.o.v. Persistence op testset: +20.7%. Het geselecteerde model scoort merkbaar beter dan Persistence.",
+      "test_top2": [
+        {
+          "model": "Seasonal naive",
+          "MAE": 22.72
+        },
+        {
+          "model": "Damped trend",
+          "MAE": 24.66
+        }
+      ]
+    },
+    "14": {
+      "model": "Damped trend",
+      "selection_criterion": "laagste_validatie_MAE",
+      "damped_trend_params": {
+        "ma_window": 7,
+        "damping": 0.9
+      },
+      "all_damped_trend_tuned_params": {
+        "ma_window": 7,
+        "damping": 0.9
+      },
+      "validation_metrics": {
+        "MAE": 67.15,
+        "RMSE": 120.2,
+        "national_MAE": 729.84,
+        "national_RMSE": 1042.98,
+        "empirical_mae_per_step_province_avg": [
+          43.67,
+          46.22,
+          49.02,
+          51.76,
+          54.68,
+          58.74,
+          63.08,
+          68.32,
+          72.83,
+          77.51,
+          81.64,
+          85.77,
+          90.68,
+          96.12
+        ],
+        "empirical_mae_per_step_national": [
+          459.4,
+          487.36,
+          517.67,
+          547.95,
+          580.15,
+          622.12,
+          675.07,
+          741.26,
+          800.36,
+          853.45,
+          898.75,
+          944.74,
+          1009.06,
+          1080.42
+        ],
+        "empirical_p90_abs_error_province": 169.88
+      },
+      "test_metrics": {
+        "MAE": 28.89,
+        "RMSE": 50.04,
+        "national_MAE": 308.44,
+        "national_RMSE": 432.19,
+        "per_province": {
+          "Drenthe": {
+            "MAE": 12.62,
+            "RMSE": 18.06
+          },
+          "Flevoland": {
+            "MAE": 6.25,
+            "RMSE": 8.47
+          },
+          "Fryslân": {
+            "MAE": 11.14,
+            "RMSE": 14.99
+          },
+          "Gelderland": {
+            "MAE": 48.21,
+            "RMSE": 67.17
+          },
+          "Groningen": {
+            "MAE": 10.14,
+            "RMSE": 13.6
+          },
+          "Limburg": {
+            "MAE": 27.73,
+            "RMSE": 38.08
+          },
+          "Noord-Brabant": {
+            "MAE": 58.24,
+            "RMSE": 85.01
+          },
+          "Noord-Holland": {
+            "MAE": 47.53,
+            "RMSE": 64.88
+          },
+          "Overijssel": {
+            "MAE": 19.34,
+            "RMSE": 27.95
+          },
+          "Utrecht": {
+            "MAE": 30.25,
+            "RMSE": 44.76
+          },
+          "Zeeland": {
+            "MAE": 9.83,
+            "RMSE": 13.66
+          },
+          "Zuid-Holland": {
+            "MAE": 65.42,
+            "RMSE": 94.18
+          }
+        }
+      },
+      "note_on_differences": "Verschil t.o.v. Persistence op testset: +16.9%. Het geselecteerde model scoort merkbaar beter dan Persistence.",
+      "test_top2": [
+        {
+          "model": "Seasonal naive",
+          "MAE": 28.43
+        },
+        {
+          "model": "Damped trend",
+          "MAE": 28.89
+        }
+      ]
+    },
+    "21": {
+      "model": "Damped trend",
+      "selection_criterion": "laagste_validatie_MAE",
+      "damped_trend_params": {
+        "ma_window": 7,
+        "damping": 0.9
+      },
+      "all_damped_trend_tuned_params": {
+        "ma_window": 7,
+        "damping": 0.9
+      },
+      "validation_metrics": {
+        "MAE": 83.01,
+        "RMSE": 149.7,
+        "national_MAE": 922.25,
+        "national_RMSE": 1335.94,
+        "empirical_mae_per_step_province_avg": [
+          43.4,
+          45.7,
+          48.23,
+          50.88,
+          53.57,
+          57.4,
+          61.45,
+          66.42,
+          70.89,
+          75.49,
+          79.64,
+          83.53,
+          88.81,
+          94.75,
+          100.92,
+          106.84,
+          112.66,
+          117.67,
+          122.39,
+          128.27,
+          134.3
+        ],
+        "empirical_mae_per_step_national": [
+          454.77,
+          479.8,
+          506.34,
+          536.09,
+          564.52,
+          603.06,
+          653.44,
+          717.12,
+          776.01,
+          827.13,
+          872.81,
+          914.79,
+          984.1,
+          1062.65,
+          1139.39,
+          1210.41,
+          1284.36,
+          1345.28,
+          1403.1,
+          1478.59,
+          1553.53
+        ],
+        "empirical_p90_abs_error_province": 216.78
+      },
+      "test_metrics": {
+        "MAE": 32.86,
+        "RMSE": 58.79,
+        "national_MAE": 357.17,
+        "national_RMSE": 521.51,
+        "per_province": {
+          "Drenthe": {
+            "MAE": 13.44,
+            "RMSE": 19.46
+          },
+          "Flevoland": {
+            "MAE": 6.99,
+            "RMSE": 9.81
+          },
+          "Fryslân": {
+            "MAE": 12.82,
+            "RMSE": 17.37
+          },
+          "Gelderland": {
+            "MAE": 56.46,
+            "RMSE": 81.1
+          },
+          "Groningen": {
+            "MAE": 11.22,
+            "RMSE": 15.11
+          },
+          "Limburg": {
+            "MAE": 32.07,
+            "RMSE": 45.45
+          },
+          "Noord-Brabant": {
+            "MAE": 64.26,
+            "RMSE": 96.33
+          },
+          "Noord-Holland": {
+            "MAE": 54.54,
+            "RMSE": 76.34
+          },
+          "Overijssel": {
+            "MAE": 21.76,
+            "RMSE": 32.22
+          },
+          "Utrecht": {
+            "MAE": 35.29,
+            "RMSE": 54.05
+          },
+          "Zeeland": {
+            "MAE": 11.16,
+            "RMSE": 15.99
+          },
+          "Zuid-Holland": {
+            "MAE": 74.36,
+            "RMSE": 111.82
+          }
+        }
+      },
+      "note_on_differences": "Verschil t.o.v. Persistence op testset: +14.2%. Het geselecteerde model scoort merkbaar beter dan Persistence.",
+      "test_top2": [
+        {
+          "model": "Damped trend",
+          "MAE": 32.86
+        },
+        {
+          "model": "Seasonal naive",
+          "MAE": 33.08
+        }
+      ]
+    },
+    "28": {
+      "model": "Damped trend",
+      "selection_criterion": "laagste_validatie_MAE",
+      "damped_trend_params": {
+        "ma_window": 7,
+        "damping": 0.9
+      },
+      "all_damped_trend_tuned_params": {
+        "ma_window": 7,
+        "damping": 0.9
+      },
+      "validation_metrics": {
+        "MAE": 100.85,
+        "RMSE": 181.61,
+        "national_MAE": 1137.04,
+        "national_RMSE": 1651.04,
+        "empirical_mae_per_step_province_avg": [
+          44.05,
+          46.18,
+          48.75,
+          51.55,
+          54.39,
+          57.91,
+          61.73,
+          66.27,
+          70.31,
+          74.44,
+          78.53,
+          82.45,
+          87.3,
+          92.81,
+          98.64,
+          104.44,
+          110.08,
+          115.16,
+          119.93,
+          126.05,
+          132.46,
+          139.22,
+          145.47,
+          151.92,
+          157.37,
+          162.22,
+          169.05,
+          175.08
+        ],
+        "empirical_mae_per_step_national": [
+          460.57,
+          483.43,
+          509.25,
+          541.71,
+          572.63,
+          607.58,
+          655.29,
+          714.17,
+          768.14,
+          813.51,
+          857.47,
+          898.34,
+          962.52,
+          1036.19,
+          1108.83,
+          1178.51,
+          1250.66,
+          1312.08,
+          1370.72,
+          1449.03,
+          1528.56,
+          1608.76,
+          1681.17,
+          1754.09,
+          1815.99,
+          1882.67,
+          1967.94,
+          2047.2
+        ],
+        "empirical_p90_abs_error_province": 272.42
+      },
+      "test_metrics": {
+        "MAE": 36.87,
+        "RMSE": 66.73,
+        "national_MAE": 406.66,
+        "national_RMSE": 602.23,
+        "per_province": {
+          "Drenthe": {
+            "MAE": 14.79,
+            "RMSE": 21.3
+          },
+          "Flevoland": {
+            "MAE": 7.73,
+            "RMSE": 11.05
+          },
+          "Fryslân": {
+            "MAE": 14.2,
+            "RMSE": 19.48
+          },
+          "Gelderland": {
+            "MAE": 63.54,
+            "RMSE": 92.3
+          },
+          "Groningen": {
+            "MAE": 12.44,
+            "RMSE": 16.8
+          },
+          "Limburg": {
+            "MAE": 36.47,
+            "RMSE": 52.61
+          },
+          "Noord-Brabant": {
+            "MAE": 71.36,
+            "RMSE": 107.94
+          },
+          "Noord-Holland": {
+            "MAE": 61.72,
+            "RMSE": 86.74
+          },
+          "Overijssel": {
+            "MAE": 24.19,
+            "RMSE": 36.24
+          },
+          "Utrecht": {
+            "MAE": 39.88,
+            "RMSE": 62.0
+          },
+          "Zeeland": {
+            "MAE": 12.6,
+            "RMSE": 17.95
+          },
+          "Zuid-Holland": {
+            "MAE": 83.49,
+            "RMSE": 127.47
+          }
+        }
+      },
+      "note_on_differences": "Verschil t.o.v. Persistence op testset: +10.6%. Het geselecteerde model scoort merkbaar beter dan Persistence.",
+      "test_top2": [
+        {
+          "model": "Damped trend",
+          "MAE": 36.87
+        },
+        {
+          "model": "Seasonal naive",
+          "MAE": 37.21
+        }
+      ]
+    }
+  }
+}

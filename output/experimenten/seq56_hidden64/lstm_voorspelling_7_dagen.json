@@ -1,0 +1,154 @@
+{
+  "model": "LSTM (PyTorch)",
+  "target": "dagelijkse RIVM-meldingen van positief geteste personen",
+  "forecast_days": 7,
+  "sequence_length": 56,
+  "input_transform": "log1p",
+  "last_historical_date": "2023-03-31",
+  "provinces": [
+    "Drenthe",
+    "Flevoland",
+    "Fryslân",
+    "Gelderland",
+    "Groningen",
+    "Limburg",
+    "Noord-Brabant",
+    "Noord-Holland",
+    "Overijssel",
+    "Utrecht",
+    "Zeeland",
+    "Zuid-Holland"
+  ],
+  "forecast": [
+    {
+      "date": "2023-04-01",
+      "values": {
+        "Drenthe": 3,
+        "Flevoland": 4,
+        "Fryslân": 6,
+        "Gelderland": 24,
+        "Groningen": 5,
+        "Limburg": 9,
+        "Noord-Brabant": 24,
+        "Noord-Holland": 47,
+        "Overijssel": 9,
+        "Utrecht": 25,
+        "Zeeland": 4,
+        "Zuid-Holland": 71
+      }
+    },
+    {
+      "date": "2023-04-02",
+      "values": {
+        "Drenthe": 4,
+        "Flevoland": 4,
+        "Fryslân": 6,
+        "Gelderland": 24,
+        "Groningen": 5,
+        "Limburg": 9,
+        "Noord-Brabant": 25,
+        "Noord-Holland": 50,
+        "Overijssel": 9,
+        "Utrecht": 27,
+        "Zeeland": 4,
+        "Zuid-Holland": 80
+      }
+    },
+    {
+      "date": "2023-04-03",
+      "values": {
+        "Drenthe": 4,
+        "Flevoland": 4,
+        "Fryslân": 5,
+        "Gelderland": 24,
+        "Groningen": 5,
+        "Limburg": 10,
+        "Noord-Brabant": 26,
+        "Noord-Holland": 54,
+        "Overijssel": 10,
+        "Utrecht": 29,
+        "Zeeland": 4,
+        "Zuid-Holland": 89
+      }
+    },
+    {
+      "date": "2023-04-04",
+      "values": {
+        "Drenthe": 4,
+        "Flevoland": 5,
+        "Fryslân": 5,
+        "Gelderland": 25,
+        "Groningen": 6,
+        "Limburg": 10,
+        "Noord-Brabant": 28,
+        "Noord-Holland": 60,
+        "Overijssel": 10,
+        "Utrecht": 31,
+        "Zeeland": 5,
+        "Zuid-Holland": 98
+      }
+    },
+    {
+      "date": "2023-04-05",
+      "values": {
+        "Drenthe": 4,
+        "Flevoland": 5,
+        "Fryslân": 5,
+        "Gelderland": 25,
+        "Groningen": 6,
+        "Limburg": 10,
+        "Noord-Brabant": 31,
+        "Noord-Holland": 66,
+        "Overijssel": 10,
+        "Utrecht": 33,
+        "Zeeland": 5,
+        "Zuid-Holland": 108
+      }
+    },
+    {
+      "date": "2023-04-06",
+      "values": {
+        "Drenthe": 4,
+        "Flevoland": 5,
+        "Fryslân": 5,
+        "Gelderland": 26,
+        "Groningen": 7,
+        "Limburg": 11,
+        "Noord-Brabant": 33,
+        "Noord-Holland": 74,
+        "Overijssel": 10,
+        "Utrecht": 36,
+        "Zeeland": 5,
+        "Zuid-Holland": 118
+      }
+    },
+    {
+      "date": "2023-04-07",
+      "values": {
+        "Drenthe": 4,
+        "Flevoland": 6,
+        "Fryslân": 5,
+        "Gelderland": 27,
+        "Groningen": 7,
+        "Limburg": 12,
+        "Noord-Brabant": 37,
+        "Noord-Holland": 82,
+        "Overijssel": 11,
+        "Utrecht": 38,
+        "Zeeland": 6,
+        "Zuid-Holland": 130
+      }
+    }
+  ],
+  "test_metrics": {
+    "lstm": {
+      "MAE": 28.3520565032959,
+      "RMSE": 47.65440368652344
+    },
+    "persistence_baseline": {
+      "MAE": 25.887744903564453,
+      "RMSE": 45.543487548828125
+    }
+  },
+  "data_note": "Historische RIVM-meldingen. Dit zijn gemelde positieve tests en niet alle daadwerkelijke besmettingen. De bronreeks wordt sinds 1 april 2023 niet bijgewerkt."
+}
