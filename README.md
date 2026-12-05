@@ -1,259 +1,366 @@
 # VirusMonitor
 
-### Understanding and predicting the spread of infectious diseases in the Netherlands.
+### Historische cijfers, voorspellingen en simulatie van virusverspreiding in Nederland.
 
-![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-PWS%20Project-blue?style=for-the-badge)
+![Model](https://img.shields.io/badge/Model-Damped%20Trend%20%2B%20LSTM-purple?style=for-the-badge)
+![Data](https://img.shields.io/badge/Data-RIVM%20COVID--19-teal?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Web%20Application-blue?style=for-the-badge)
 
-**VirusMonitor** is an epidemiological analysis platform designed to visualize the spread of infectious diseases in the Netherlands and explore future developments using data analysis, mathematical models and machine learning.
+**VirusMonitor** is een educatieve webapplicatie die de verspreiding van virussen in Nederland
+interactief inzichtelijk maakt. De applicatie combineert een interactieve kaart van Nederland,
+een epidemiologisch dashboard, een SIR-virussimulatie en modelvoorspellingen die vooraf met
+Python zijn berekend op basis van historische RIVM-gegevens.
 
-The project is developed as part of a school research project (PWS).
-
----
-
-## Live Website
-
-**Website:** [Open VirusMonitor](https://steyn555.github.io/Webapp-voor-PWS/)
-
-**Source Code:** [GitHub Repository](https://github.com/Steyn555/Webapp-voor-PWS)
+Het project is ontwikkeld als onderdeel van een profielwerkstuk (5 vwo) over de vraag hoe
+Big Data en wiskundige modellen kunnen helpen bij het onderzoeken en bestrijden van pandemieën.
 
 ---
 
-## Project Goals
+## Live website
 
-How does a virus spread throughout the Netherlands, and can we use available data to predict where and when new infections might occur?
+**Website:** [VirusMonitor op GitHub Pages](https://steyn555.github.io/Webapp-voor-PWS/)
 
-VirusMonitor aims to investigate this question by combining different datasets and transforming them into useful insights.
-
-The main objectives are:
-
-- Analyse historical infection data.
-- Identify patterns in the spread of infectious diseases.
-- Compare infection rates between Dutch municipalities.
-- Investigate the influence of population density and other factors.
-- Develop models to predict future infections.
-- Visualize results using an interactive map of the Netherlands.
+**Broncode:** [GitHub-repository](https://github.com/Steyn555/Webapp-voor-PWS)
 
 ---
 
-## Features
+## Onderdelen van de applicatie
 
-The current version is a working front-end demo: all figures are fabricated demo data (inspired by the format of real RIVM/CBS statistics), clearly labelled as such in the app. No external APIs are called and everything runs in the browser.
-
-| Feature | Description | Status |
-|---|---|---|
-| Dashboard | Overview of important epidemiological statistics | Demo available |
-| Interactive Map | Visualisation of infection rates per province | Demo available |
-| Statistics | Historical infection data and trends | Demo available |
-| AI Predictions | Predicting future infection rates (demo, clearly labelled) | Demo available |
-| Region Filters | Explore data per province and period | Demo available |
-| Virus Simulation | Interactive SIR model with measures and vaccination | Available |
-| Mobile Interface | Responsive design for smartphones and tablets | Available |
-
-Feature statuses will be updated as development progresses.
-
----
-
-## Technologies
-
-VirusMonitor uses several programming languages, frameworks and libraries.
-
-The current implementation is plain HTML, CSS and JavaScript without a build step, so it can be hosted directly on GitHub Pages. The technologies below are planned for later versions of the platform.
-
-### Frontend
-
-| Technology | Purpose |
+| Onderdeel | Beschrijving |
 |---|---|
-| HTML | Website structure |
-| CSS | Styling and layout |
-| JavaScript | Application functionality |
-| React | Frontend framework |
-| Vite | Development environment and build tool |
-| Recharts | Data visualisation |
-| Leaflet | Interactive maps |
-| Lucide React | Icons |
+| Interactieve kaart | De twaalf provincies van Nederland, ingekleurd naar besmettingen, R-getal, vaccinatiegraad of rioolwatermetingen. Provincies zijn selecteerbaar; de kaart ondersteunt vergrootglas-weergave, in- en uitzoomen (scrollwiel, pinch en knoppen) en verslepen. |
+| Kaartmodus: historisch / voorspelling | Wissel tussen historische gegevens en voorspellingen die door het Python-model zijn berekend (perioden van 7, 14, 21 en 28 dagen). |
+| Dashboard | Actuele epidemiologische kerncijfers per regio: besmettingen, R-getal, herstelden, ziekenhuisopnames, vaccinatiegraad en rioolwater, met trends en grafieken. |
+| Statistieken | Vergelijking van provincies met staafdiagrammen, een sorteerbare gegevenstabel, verloop per week en leeftijdsverdeling. |
+| Voorspelling | Vooruitblik per regio en scenario (huidige trend, maatregelen, nieuwe variant) met onzekerheidsmarge. |
+| Virussimulatie | Interactieve SIR-simulatie waarin het aantal personen, besmettingskans, ziekteduur, thuisblijvers, vaccinatiegraad en overlijdenskans instelbaar zijn. |
+| Informatiepagina's | Achtergrond over virussen, bekende pandemieën, vaccinatie en groepsimmuniteit, en Big Data. |
 
-### Data Analysis and Machine Learning
-
-| Technology | Purpose |
-|---|---|
-| Python | Data processing and modelling |
-| Pandas | Dataset processing |
-| NumPy | Numerical calculations |
-| Scikit-learn | Machine learning |
-| Matplotlib | Data visualisation |
-
-### Hosting and Version Control
-
-| Technology | Purpose |
-|---|---|
-| GitHub | Source code and version control |
-| GitHub Pages | Website hosting |
-| GitHub Actions | Automated deployment |
-
-*Technologies will be introduced gradually. Not all listed technologies have been implemented yet.*
+De applicatie is ontworpen met een mobiele uitstraling (telefoonlayout met bottom sheet en
+tabbalk) en werkt ook op een computer. Bij het openen verschijnt een welkomstscherm; de
+applicatie opent na het klikken op **Begin**.
 
 ---
 
-## Data Sources
+## Gegevens: wat is echt en wat is demo?
 
-The project uses publicly available data from reliable sources.
+De applicatie bevat twee soorten gegevens. Dit onderscheid is belangrijk:
 
-**Note:** the current demo version does not yet load real data. All numbers shown in the app are fabricated demo values, modelled after the way real RIVM and CBS figures are structured. Real datasets will be integrated in a later version.
+**1. Historische gegevens en voorspellingen (echte RIVM-data)**
+De voorspellingen op de kaart zijn gebaseerd op de openbare COVID-19-dataset van het RIVM en
+het Python-voorspellingsmodel dat in dit project is ontwikkeld. De onderliggende historische
+reeks loopt van 28 februari 2020 tot en met 31 maart 2023 (1128 dagen, twaalf provincies).
+
+**2. Dashboardgegevens (voorbeelddata)**
+Onderdelen van het dashboard en de statistiekpagina gebruiken gegenereerde voorbeeldgegevens,
+gemodelleerd naar de structuur van echte RIVM/CBS-cijfers. Deze zijn bedoeld om de werking van
+het dashboard te demonstreren en zijn in de applicatie duidelijk als *demo-data* gemarkeerd.
+
+De virussimulatie is een vereenvoudigd SIR-model en levert geen voorspellingen, maar toont
+principes van virusverspreiding.
+
+---
+
+## Technologieën
+
+### Webapplicatie
+
+| Technologie | Doel |
+|---|---|
+| HTML | Structuur van de applicatie |
+| CSS | Vormgeving, thema's en animaties |
+| JavaScript (ES modules) | Interactie, kaart, simulatie, grafieken en navigatie |
+| SVG | Tekenen en selecteren van provincies op de kaart |
+| Canvas | Radar-overlay en simulatiegrafieken |
+| GeoJSON | Geografische grenzen van de twaalf provincies |
+| Node.js + Express | Lokale ontwikkelserver |
+| GitHub Pages | Publicatie van de statische website |
+
+### Python-voorspellingsmodel
+
+| Bibliotheek | Doel |
+|---|---|
+| Pandas | Inlezen, verwerken en samenvoegen van gegevens |
+| NumPy | Wiskundige berekeningen |
+| PyTorch | Bouwen en trainen van het LSTM-model |
+| Scikit-learn | Schalen van gegevens en hulpmethoden |
+| Matplotlib | Grafieken van modelresultaten |
+| Joblib | Opslaan en inladen van modellen en instellingen |
+
+De broncode is ontwikkeld in Visual Studio Code en wordt beheerd met Git en GitHub.
+
+---
+
+## Gegevensbronnen
 
 ### RIVM
 
-The Dutch National Institute for Public Health and the Environment provides historical COVID-19 data and information about infectious diseases.
+De historische gegevens komen uit de openbare COVID-19-dataset van het
+Rijksinstituut voor Volksgezondheid en Milieu:
 
-Website: https://www.rivm.nl/
+- Website: https://www.rivm.nl/
+- Open data: https://data.rivm.nl/covid-19/
 
-Open Data: https://data.rivm.nl/covid-19/
+Gebruikte bestanden (in `data/raw/`):
 
-### CBS
+- `COVID-19_aantallen_gemeente_per_dag.csv`
+- `COVID-19_aantallen_gemeente_per_dag_tm_03102021.csv`
 
-Statistics Netherlands provides demographic data, including population sizes and age distributions per municipality.
+Deze bestanden bevatten dagelijkse aantallen gemelde positieve tests per gemeente, met de
+publicatiedatum, provincie en het aantal meldingen. Het model voorspelt gemelde positieve
+tests, niet het werkelijke aantal besmettingen: niet iedereen is getest en het testbeleid is
+tijdens de pandemie veranderd. De RIVM-reeks wordt sinds 1 april 2023 niet meer bijgewerkt;
+de voorspellingen zijn daarom historische modelvoorspellingen.
 
-Website: https://www.cbs.nl/
+### CBS en OpenStreetMap
 
-Open Data: https://opendata.cbs.nl/
-
-### OpenStreetMap
-
-OpenStreetMap provides geographical data used for mapping and visualising the Netherlands.
-
-Website: https://www.openstreetmap.org/
-
----
-
-## How It Works
-
-The planned system consists of several components that work together.
-
-1. **Data Collection:** Public datasets are collected from different sources.
-2. **Data Processing:** Data is cleaned, combined and prepared for analysis.
-3. **Data Analysis:** Historical data is analysed to identify patterns.
-4. **Model Training:** Machine learning models are trained using historical data.
-5. **Predictions:** Models are used to estimate future developments.
-6. **Visualisation:** Results are presented through charts and an interactive map.
-
-The objective is to make historical data and model predictions accessible and easy to understand.
+Voor demografische context (bevolkingsaantallen) en de geografische ondergrond worden de
+open data van het [CBS](https://www.cbs.nl/) en [OpenStreetMap](https://www.openstreetmap.org/)
+als referentie gebruikt. De provinciegrenzen op de kaart komen uit de open
+[CBS Gebiedsindelingen via PDOK](https://www.pdok.nl/introductie/-/article/cbs-gebiedsindelingen)
+(CCBY 4.0, opgeslagen in `public/geo/nl-provincies.geo.json`).
 
 ---
 
-## Project Structure
+## Het voorspellingsmodel
 
-The project structure may evolve during development. The current repository contains the front-end demo:
+### Van RIVM-gegevens naar voorspellingen
+
+De koppeling tussen Python en de webapplicatie verloopt via een JSON-bestand:
+
+1. **Python** verwerkt de RIVM-gegevens en berekent de voorspellingen.
+2. **JSON-bestand** (`data/predictions.json`) slaat de voorspellingen per datum en provincie op.
+3. **JavaScript** leest dit bestand in en verwerkt de gegevens.
+4. **VirusMonitor** toont de voorspellingen op de kaart en in de grafieken.
+
+De website voert zelf geen Python-code uit; de berekeningen worden vooraf uitgevoerd en als
+resultaat gepubliceerd.
+
+### Dataverwerking (`prepare_data.py`)
+
+De oorspronkelijke RIVM-bestanden bevatten gegevens per gemeente. Voor het onderzoek zijn deze
+per provincie samengevoegd (dagtotalen per provincie), gecontroleerd op ontbrekende datums en
+aangevuld met nullen. Het resultaat is een tabel van 1128 rijen (dagen) en twaalf
+provinciekolommen, opgeslagen als `output/provincie_dagcijfers.csv`.
+
+### Onderzochte methoden
+
+Vijf voorspellingsmethoden zijn met elkaar vergeleken:
+
+| Methode | Beschrijving |
+|---|---|
+| Persistence | Herhaalt de laatste bekende waarde |
+| Zevendaags gemiddelde | Gemiddelde van de laatste zeven dagen |
+| Seasonal Naive | Waarde van dezelfde weekdag uit de vorige week |
+| Damped Trend | Recent trend, geleidelijk afgezwakt |
+| LSTM | Long Short-Term Memory-neuraal netwerk (PyTorch) |
+
+De gegevens zijn chronologisch verdeeld in een trainingsset (28 feb 2020 – 26 apr 2022,
+789 dagen), validatieset (27 apr 2022 – 12 okt 2022, 169 dagen) en testset
+(13 okt 2022 – 31 mrt 2023, 170 dagen). De modellen zijn vergeleken met de
+Mean Absolute Error (MAE) en Root Mean Squared Error (RMSE).
+
+### Resultaten (MAE op de testgegevens)
+
+Gemiddelde absolute afwijking per provincie, in gemelde positieve tests:
+
+| Model | 7 dagen | 14 dagen | 21 dagen | 28 dagen |
+|---|---|---|---|---|
+| Persistence | 31,11 | 34,77 | 38,32 | 41,24 |
+| Zevendaags gemiddelde | 26,98 | 32,16 | 36,68 | 40,58 |
+| Seasonal Naive | **22,72** | **28,43** | 33,08 | 37,21 |
+| Damped Trend | 24,66 | 28,89 | **32,86** | **36,87** |
+| LSTM | 30,60 | 34,54 | 39,23 | 44,83 |
+
+### Modelkeuze
+
+De definitieve modelkeuze is gebaseerd op de **validatiegegevens** (niet op de testgegevens,
+omdat de testset anders deel zou uitmaken van het selectieproces). Op de validatiegegevens
+behaalde **Damped Trend** voor alle vier de voorspellingsperioden de laagste gemiddelde
+provinciale MAE:
+
+| Voorspellingsperiode | Gemiddeldeperiode | Dempingsfactor |
+|---|---|---|
+| 7 dagen | 7 | 0,95 |
+| 14 dagen | 7 | 0,90 |
+| 21 dagen | 7 | 0,90 |
+| 28 dagen | 7 | 0,90 |
+
+Een belangrijke bevinding: het ingewikkeldere LSTM-model presteerde niet beter dan de
+eenvoudigere methoden. Een complex machinelearningmodel is niet automatisch nauwkeuriger —
+het heeft voldoende gegevens en goede afstemming nodig.
+
+---
+
+## Projectstructuur
 
 ```text
 Webapp-voor-PWS/
 │
-├── index.html        # all pages of the app (phone layout)
-├── style.css         # styling, including light/dark theme
-├── home.js           # navigation between pages (menu and tab bar)
-├── script.js         # the SIR virus simulation
-├── nl-map.js         # interactive map of the Netherlands
-├── nl-map-data.js    # map data for the provinces
-├── monitor.js        # dashboard, statistics and prediction pages
-├── monitor-data.js   # demo data for the monitor
-├── server.js         # local development server (Express)
-├── *.test.mjs        # unit tests for the data modules
+├── index.html                 # Structuur van de applicatie (telefoonlayout, alle pagina's)
+├── style.css                  # Vormgeving, thema's en animaties
+├── home.js                    # Navigatie tussen pagina's (menu en tabbalk)
+├── script.js                  # SIR-virussimulatie
+├── nl-map.js                  # Interactieve kaart (SVG, zoom, vergrootglas, GeoJSON-load)
+├── nl-map-data.js             # Kaartgegevens, projectie en fallback-paden
+├── monitor.js                 # Dashboard, statistieken en voorspellingspagina
+├── monitor-data.js            # Gegevens voor het dashboard en de statistieken
+├── server.js                  # Lokale ontwikkelserver (Express)
+├── package.json               # Scripts en afhankelijkheden (Node.js)
+├── *.test.mjs                 # Unit-tests voor de datamodules
+│
+├── public/
+│   └── geo/
+│       └── nl-provincies.geo.json   # Provinciegrenzen (PDOK/CBS, CC-BY-4.0)
+│
+├── prepare_data.py            # Verwerken van de RIVM-gegevens per provincie
+├── train_lstm.py              # Trainen van het LSTM-model
+├── compare_models.py          # Vergelijken van de vijf voorspellingsmethoden
+├── predict.py                 # Maken en opslaan van de definitieve voorspellingen
+├── requirements.txt           # Benodigde Python-bibliotheken
+│
+├── data/
+│   ├── raw/                   # Oorspronkelijke RIVM-bestanden
+│   └── predictions.json       # Voorspellingen die door de website worden ingelezen
+│
+├── output/
+│   ├── provincie_dagcijfers.csv  # Verwerkte gegevens per provincie per dag
+│   ├── modelselectie.json        # Resultaten en keuze van het model
+│   └── predictions.json          # Kopie van de voorspellingen
+│
 └── README.md
 ```
 
 ---
 
-## Running the Project Locally
+## Lokaal draaien
 
-### Requirements
-
-- Git
-- Visual Studio Code
-- A modern web browser
-- Node.js and npm
-
-### Clone the Repository
+### Webapplicatie
 
 ```bash
 git clone https://github.com/Steyn555/Webapp-voor-PWS.git
 cd Webapp-voor-PWS
-```
-
-### Start the Development Server
-
-```bash
 npm install
 npm run dev
 ```
 
-The development server will provide a local address:
+Open daarna `http://localhost:3000` in je browser. Je kunt `index.html` ook direct openen
+of de VS Code-extensie *Live Preview* gebruiken.
 
-```text
-http://localhost:3000
-```
-
-Open this address in your browser to view the application. You can also open `index.html` directly in your browser or use the VS Code extension Live Preview.
-
-### Tests and Checks
+### Tests en controles
 
 ```bash
-npm test       # unit tests for the map and monitor data
-npm run lint   # syntax check of all JavaScript files
+npm test       # unit-tests voor kaart- en monitorgegevens
+npm run lint   # syntaxcontrole van de JavaScript-bestanden
 ```
 
----
-
-## Development Roadmap
-
-The following improvements are planned for future development.
-
-- [x] Implement an interactive map of the Netherlands (demo).
-- [x] Visualise historical infection data (demo).
-- [ ] Complete the frontend.
-- [ ] Improve the responsive mobile interface.
-- [ ] Collect and process RIVM datasets.
-- [ ] Integrate CBS demographic data.
-- [ ] Develop initial epidemiological models.
-- [ ] Train a machine learning model.
-- [ ] Compare predictions with actual data.
-- [ ] Integrate predictions into the dashboard.
-- [ ] Evaluate model performance.
-- [ ] Optimise the application.
+De controles controleren onder andere of alle twaalf provincies aanwezig zijn, of de
+voorspellingen de juiste datums en periodes bevatten en of de JSON-gegevens correct
+kunnen worden ingelezen.
 
 ---
 
-## Limitations and Disclaimer
+## Het Python-model opnieuw uitvoeren
 
-VirusMonitor is an educational and experimental research project.
+Om het volledige onderzoek te reproduceren:
 
-All figures in the current version are fabricated demo data. Predictions depend on the availability and quality of the underlying data, as well as assumptions made by the mathematical and machine learning models.
+### 1. Benodigde software
 
-The results are estimates and should not be interpreted as official health advice or professional epidemiological forecasts.
+- Python 3.11
+- Git
+- Visual Studio Code (aanbevolen)
 
-Historical datasets may also contain limitations due to changes in testing policies, measurement methods and data collection procedures.
+### 2. Virtuele omgeving aanmaken
+
+```bash
+python -m venv .venv
+.\.venv\Scripts\activate    # Windows
+source .venv/bin/activate   # Linux/macOS
+pip install -r requirements.txt
+```
+
+### 3. Gegevens verwerken
+
+Zorg dat de RIVM-bestanden in `data/raw/` staan en voer daarna uit:
+
+```bash
+python prepare_data.py
+```
+
+Dit maakt `output/provincie_dagcijfers.csv`.
+
+### 4. LSTM-model trainen
+
+```bash
+python train_lstm.py
+```
+
+Instellingen van het model: sequentielengte 21 dagen, hidden size 32, één laag, dropout 0,2,
+batch size 32, maximaal 200 epochs, learning rate 0,001, weight decay 0,0001 en early
+stopping met patience 25. De waarden worden eerst met log(1+x) getransformeerd en met een
+MinMaxScaler geschaald.
+
+### 5. Modellen vergelijken
+
+```bash
+python compare_models.py
+```
+
+Dit berekent de resultaten van de vijf methoden op de validatie- en testgegevens en slaat de
+modelkeuze op in `output/modelselectie.json`.
+
+### 6. Voorspellingen maken
+
+```bash
+python predict.py --copy-to data/predictions.json
+```
+
+De voorspellingen worden afgerond op gehele getallen, negatieve waarden worden op nul
+gezet, en het resultaat wordt direct naar het bestand gekopieerd dat de webapplicatie
+inleest.
 
 ---
 
-## About the Project
+## Beperkingen en disclaimer
 
-VirusMonitor is developed as part of a school research project (PWS).
+VirusMonitor is een educatief onderzoeksproject en **geen professioneel hulpmiddel** voor het
+voorspellen van pandemieën.
 
-The project combines several fields:
+- **Beperkte periode:** de RIVM-reeks loopt tot en met 31 maart 2023; de voorspellingen
+  beginnen op 1 april 2023 en beschrijven niet de huidige verspreiding van COVID-19.
+- **Gemelde tests:** het model voorspelt gemelde positieve tests, niet het werkelijke aantal
+  besmettingen. Mensen die niet zijn getest ontbreken in de dataset.
+- **Veranderend testbeleid:** cijfers uit verschillende pandemieperioden zijn niet altijd
+  rechtstreeks met elkaar te vergelijken.
+- **Niet alle factoren:** leeftijd, vaccinatiegraad, gedrag, maatregelen en nieuwe varianten
+  zijn niet rechtstreeks in het model opgenomen.
+- **Toenemende onzekerheid:** de voorspellingsfout groeit bij langere perioden; resultaten
+  zijn schattingen, geen exacte voorspellingen.
+- **Demo-onderdelen:** delen van het dashboard gebruiken gegenereerde voorbeeldgegevens,
+  duidelijk gemarkeerd als demo-data.
+- **Simulatie:** de SIR-simulatie is een vereenvoudiging (geen leeftijden, willekeurige
+  beweging, geen incubatietijd).
 
-- Computer Science and Programming
-- Mathematical Modelling
-- Epidemiology
-- Data Analysis
-- Machine Learning
+---
 
-The ultimate goal is to develop an interactive platform that makes it possible to investigate and visualise the spread of infectious diseases throughout the Netherlands.
+## Over dit project
+
+VirusMonitor is ontwikkeld als onderdeel van een profielwerkstuk (5 vwo) en combineert
+verschillende vakgebieden:
+
+- Informatica en programmeren (HTML, CSS, JavaScript, Python)
+- Wiskundige modellen (SIR, reproductiegetal, tijdreeksen, MAE/RMSE)
+- Epidemiologie (verspreiding, groepsimmuniteit, R-getal)
+- Data-analyse en machine learning (Pandas, PyTorch, LSTM)
+
+De repository is openbaar, zodat de broncode, de gebruikte gegevens en de resultaten van het
+onderzoek door anderen bekeken en gecontroleerd kunnen worden.
 
 ---
 
 <p align="center">
   <strong>VirusMonitor</strong>
   <br>
-  <em>Turning data into insights.</em>
-  <br><br>
-  Developed through research, programming and data analysis.
+  <em>Van historische data naar inzicht in virusverspreiding.</em>
 </p>
