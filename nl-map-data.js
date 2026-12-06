@@ -125,7 +125,7 @@ export const PROVINCES = [
     name: 'Overijssel',
     city: 'Zwolle',
     population: 1184000,
-    marker: { x: 256.0, y: 137.8 },
+    marker: { x: 256.6, y: 137.9 },
     paths: [
       'M 252 121 L 255 114 L 261 120 L 268 130 L 302 133 L 302 142 L 322 161 L 317 179 L 301 185 L 265 174 L 255 155 L 245 154 L 245 138 Z',
     ],
@@ -159,9 +159,9 @@ export const PROVINCES = [
   {
     id: 'utrecht',
     name: 'Utrecht',
-    city: 'De Bilt',
+    city: 'Utrecht',
     population: 1387000,
-    marker: { x: 192.1, y: 184.9 },
+    marker: { x: 187.8, y: 187.1 },
     paths: [
       'M 200 166 L 221 176 L 218 185 L 227 198 L 206 205 L 197 202 L 184 192 L 182 178 L 190 171 Z',
     ],
@@ -171,9 +171,9 @@ export const PROVINCES = [
   {
     id: 'noord-holland',
     name: 'Noord-Holland',
-    city: 'Amsterdam',
+    city: 'Haarlem',
     population: 2952000,
-    marker: { x: 171.8, y: 154.8 },
+    marker: { x: 154.1, y: 153.6 },
     paths: [
       'M 177 102 L 194 105 L 211 128 L 196 135 L 197 150 L 192 163 L 200 166 L 190 171 L 182 178 L 173 181 L 163 171 L 165 153 L 168 137 L 171 121 Z',
       'M 175 97 L 179 86 L 188 82 L 185 95 Z',
@@ -184,9 +184,9 @@ export const PROVINCES = [
   {
     id: 'zuid-holland',
     name: 'Zuid-Holland',
-    city: 'Rotterdam',
+    city: 'Den Haag',
     population: 3804000,
-    marker: { x: 142.3, y: 206.5 },
+    marker: { x: 129.6, y: 189.4 },
     paths: [
       'M 163 171 L 173 181 L 182 178 L 184 192 L 197 202 L 206 205 L 190 218 L 182 222 L 167 231 L 156 232 L 142 222 L 120 218 L 137 202 L 146 189 L 154 179 Z',
     ],
@@ -210,9 +210,9 @@ export const PROVINCES = [
   {
     id: 'noord-brabant',
     name: 'Noord-Brabant',
-    city: 'Eindhoven',
+    city: "'s-Hertogenbosch",
     population: 2626000,
-    marker: { x: 210.0, y: 262.2 },
+    marker: { x: 200.8, y: 232.5 },
     paths: [
       'M 156 232 L 167 231 L 182 222 L 190 218 L 207 221 L 230 222 L 252 225 L 254 231 L 255 244 L 244 262 L 230 280 L 221 273 L 201 268 L 188 258 L 170 257 L 157 255 L 151 266 L 145 258 L 145 240 Z',
     ],
