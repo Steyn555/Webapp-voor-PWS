@@ -12,7 +12,7 @@ interactief inzichtelijk maakt. De applicatie combineert een interactieve kaart 
 een epidemiologisch dashboard, een SIR-virussimulatie en modelvoorspellingen die vooraf met
 Python zijn berekend op basis van historische RIVM-gegevens.
 
-Het project is ontwikkeld als onderdeel van een profielwerkstuk (5 vwo) over de vraag hoe
+Het project is ontwikkeld als onderdeel van een profielwerkstuk (6 vwo) over de vraag hoe
 Big Data en wiskundige modellen kunnen helpen bij het onderzoeken en bestrijden van pandemieën.
 
 ---
@@ -346,7 +346,7 @@ voorspellen van pandemieën.
 
 ## Over dit project
 
-VirusMonitor is ontwikkeld als onderdeel van een profielwerkstuk (5 vwo) en combineert
+VirusMonitor is ontwikkeld als onderdeel van een profielwerkstuk (6 vwo) en combineert
 verschillende vakgebieden:
 
 - Informatica en programmeren (HTML, CSS, JavaScript, Python)
