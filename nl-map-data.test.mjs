@@ -49,13 +49,13 @@ test('getNationalSummary computes population-weighted national number without /1
 });
 
 test('getRadarBlobs returns 12 static current-state blobs matching layer', () => {
-  const blobs = getRadarBlobs('rioolwater');
+  const blobs = getRadarBlobs('vaccin');
   assert.equal(blobs.length, 12);
-  assert.equal(blobs[0].layerId, 'rioolwater');
+  assert.equal(blobs[0].layerId, 'vaccin');
 });
 
 test('getLayerConfig falls back to besmettingen when unknown layer requested', () => {
-  assert.equal(LAYERS.length, 4);
+  assert.equal(LAYERS.length, 3);
   assert.equal(getLayerConfig('unknown').id, 'besmettingen');
   assert.equal(getLayerConfig('vaccin').label, 'Vaccinatiegraad');
 });

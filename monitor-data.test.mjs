@@ -45,13 +45,12 @@ test('de laatste week besmettingen klopt exact met de kaartwaarde', () => {
   }
 });
 
-test('R-getal, vaccinatiegraad en rioolwater eindigen op de kaartwaarden', () => {
+test('R-getal en vaccinatiegraad eindigen op de kaartwaarden', () => {
   for (const p of PROVINCES) {
     const s = getSeries(p.id);
     const laatste = HISTORY_DAYS - 1;
     assert.equal(s.r[laatste], p.base.rgetal, 'R-getal ' + p.name);
     assert.equal(s.vacc[laatste], p.base.vaccin, 'vaccinatiegraad ' + p.name);
-    assert.equal(s.sewage[laatste], p.base.rioolwater, 'rioolwater ' + p.name);
   }
 });
 
