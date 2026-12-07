@@ -8,7 +8,7 @@
  * provincie), zodat de cijfers overal in de app consistent zijn:
  *   - de som van de laatste 7 dagen besmettingen is gelijk aan de
  *     waarde op de kaart (province.base.besmettingen)
- *   - het R-getal, de vaccinatiegraad en het rioolwater eindigen
+ *   - het R-getal en de vaccinatiegraad eindigen
  *     precies op de kaartwaarden
  * ============================================================ */
 
@@ -120,13 +120,6 @@ function buildProvinceSeries(p) {
   }
   vacc[laatste] = p.base.vaccin;
 
-  /* Rioolwater: volgt de besmettingen, eindigt op de kaartwaarde */
-  const waterRuis = smoothNoise(rand, HISTORY_DAYS, 0.05);
-  const sewage = cases.map(
-    (c, t) => p.base.rioolwater * (c / C) * (1 + waterRuis[t])
-  );
-  sewage[laatste] = p.base.rioolwater;
-
   /* Afgeleide reeksen (per 100.000) */
   const hosp = cases.map((c) => c * 0.017);
   const recovered = [];
@@ -138,7 +131,7 @@ function buildProvinceSeries(p) {
     deceased.push(cum * 0.004);
   }
 
-  return { cases, r, vacc, sewage, hosp, recovered, deceased };
+  return { cases, r, vacc, hosp, recovered, deceased };
 }
 
 function buildNationalSeries() {
@@ -148,7 +141,6 @@ function buildNationalSeries() {
     cases: new Array(dagen).fill(0),
     r: new Array(dagen).fill(0),
     vacc: new Array(dagen).fill(0),
-    sewage: new Array(dagen).fill(0),
     hosp: new Array(dagen).fill(0),
   };
 
@@ -158,7 +150,6 @@ function buildNationalSeries() {
       som.cases[t] += s.cases[t] * p.population;
       som.r[t] += s.r[t] * p.population;
       som.vacc[t] += s.vacc[t] * p.population;
-      som.sewage[t] += s.sewage[t] * p.population;
       som.hosp[t] += s.hosp[t] * p.population;
     }
   }
@@ -168,7 +159,6 @@ function buildNationalSeries() {
     cases: som.cases.map((v) => v / totPop),
     r: som.r.map((v) => v / totPop),
     vacc: som.vacc.map((v) => v / totPop),
-    sewage: som.sewage.map((v) => v / totPop),
     hosp: som.hosp.map((v) => v / totPop),
   };
 
@@ -266,8 +256,6 @@ export function getCurrentStats(regionId) {
   const cases7Vorig = vorigeWeekSom(s.cases);
   const vacc = s.vacc[laatste];
   const vaccVorig = s.vacc[laatste - 7];
-  const sewage = s.sewage[laatste];
-  const sewageVorig = s.sewage[laatste - 7];
   const hosp = s.hosp[laatste];
   const hospVorig = s.hosp[laatste - 7];
 
@@ -289,9 +277,6 @@ export function getCurrentStats(regionId) {
     rVorig: s.r[laatste - 7],
     vacc,
     vaccVorig,
-    sewage,
-    sewageVorig,
-    sewageDeltaPct: (sewage / sewageVorig - 1) * 100,
     hosp,
     hospVorig,
     hospDeltaPct: (hosp / hospVorig - 1) * 100,
@@ -344,7 +329,6 @@ export function getProvinceRows() {
       deltaPct: st.casesDeltaPct,
       r: st.r,
       vaccin: st.vacc,
-      rioolwater: st.sewage,
     };
   });
 
@@ -357,7 +341,6 @@ export function getProvinceRows() {
     deltaPct: nl.casesDeltaPct,
     r: nl.r,
     vaccin: nl.vacc,
-    rioolwater: nl.sewage,
   };
 
   return { land, rijen: rows };
@@ -649,4 +632,3 @@ export function buildHistoricalPredictionView(
     },
   };
 }
-
