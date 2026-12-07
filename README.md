@@ -29,9 +29,9 @@ Big Data en wiskundige modellen kunnen helpen bij het onderzoeken en bestrijden 
 
 | Onderdeel | Beschrijving |
 |---|---|
-| Interactieve kaart | De twaalf provincies van Nederland, ingekleurd naar besmettingen, R-getal, vaccinatiegraad of rioolwatermetingen. Provincies zijn selecteerbaar; de kaart ondersteunt vergrootglas-weergave, in- en uitzoomen (scrollwiel, pinch en knoppen) en verslepen. |
+| Interactieve kaart | De twaalf provincies van Nederland, ingekleurd naar besmettingen, R-getal of vaccinatiegraad. Provincies zijn selecteerbaar; de kaart ondersteunt vergrootglas-weergave, in- en uitzoomen (scrollwiel, pinch en knoppen) en verslepen. |
 | Kaartmodus: historisch / voorspelling | Wissel tussen historische gegevens en voorspellingen die door het Python-model zijn berekend (perioden van 7, 14, 21 en 28 dagen). |
-| Dashboard | Actuele epidemiologische kerncijfers per regio: besmettingen, R-getal, herstelden, ziekenhuisopnames, vaccinatiegraad en rioolwater, met trends en grafieken. |
+| Dashboard | Actuele epidemiologische kerncijfers per regio: besmettingen, R-getal, herstelden, ziekenhuisopnames en vaccinatiegraad, met trends en grafieken. |
 | Statistieken | Vergelijking van provincies met staafdiagrammen, een sorteerbare gegevenstabel, verloop per week en leeftijdsverdeling. |
 | Voorspelling | Vooruitblik per regio en scenario (huidige trend, maatregelen, nieuwe variant) met onzekerheidsmarge. |
 | Virussimulatie | Interactieve SIR-simulatie waarin het aantal personen, besmettingskans, ziekteduur, thuisblijvers, vaccinatiegraad en overlijdenskans instelbaar zijn. |
