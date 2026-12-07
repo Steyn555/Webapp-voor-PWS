@@ -476,13 +476,6 @@ import {
         'van de bevolking',
         deltaBadge(st.vacc - st.vaccVorig, true, 0.1, fmtSigned(st.vacc - st.vaccVorig, 1) + ' pp t.o.v. vorige\u00a0week'),
         'var(--vaccin)', ICON.shield
-      ) +
-      statKaart(
-        'Rioolwater',
-        fmt1(st.sewage) + ' \u00d710\u00b9\u00b2',
-        'virusdeeltjes',
-        deltaBadge(st.sewageDeltaPct, false, 0.5, fmtSigned(st.sewageDeltaPct) + '% t.o.v. vorige\u00a0week'),
-        'var(--accent)', ICON.droplet
       );
 
     /* Grafiek: 7-daags gemiddelde per dag */
@@ -568,7 +561,6 @@ import {
     besmettingen: { titel: 'Besmettingen per 100.000 inwoners, afgelopen week', fmt: fmtInt },
     rgetal: { titel: 'R-getal per provincie', fmt: fmtR },
     vaccin: { titel: 'Vaccinatiegraad per provincie', fmt: (v) => fmtInt(v) + '%' },
-    rioolwater: { titel: 'Rioolwaterwaarde per provincie (×10¹²)', fmt: fmt1 },
   };
 
   function barRij(label, valueText, breedtePct, kleur, gemPct, titel, opacity) {
@@ -595,7 +587,7 @@ import {
     const sleutel =
       metric === 'besmettingen' ? 'cases7' :
       metric === 'rgetal' ? 'r' :
-      metric === 'vaccin' ? 'vaccin' : 'rioolwater';
+      metric === 'vaccin' ? 'vaccin' : 'cases7';
 
     const maxVal = Math.max(...rijen.map((r) => r[sleutel]), land[sleutel]);
     const gemPct = (land[sleutel] / maxVal) * 100;
@@ -684,7 +676,6 @@ import {
         '<td class="num">' + fmtInt(r.cases7) + ' <small class="' + deltaKlas + '">' + fmtSigned(r.deltaPct) + '%</small></td>' +
         '<td class="num">' + fmtR(r.r) + '</td>' +
         '<td class="num">' + fmtInt(r.vaccin) + '%</td>' +
-        '<td class="num">' + fmt1(r.rioolwater) + '</td>' +
         '</tr>'
       );
     }
@@ -1169,10 +1160,7 @@ import {
       const knop = e.target.closest('button[data-days]');
       if (!knop) return;
       state.horizon = Number(knop.dataset.days);
-      state.forecastDayIndex =
-        state.forecastDayIndex == null
-          ? state.horizon - 1
-          : Math.min(state.forecastDayIndex, state.horizon - 1);
+      state.forecastDayIndex = 0;
       syncHorizonPills();
       renderPrediction();
     });
@@ -1243,10 +1231,7 @@ import {
       const knop = e.target.closest('button[data-days]');
       if (!knop) return;
       state.horizon = Number(knop.dataset.days);
-      state.forecastDayIndex =
-        state.forecastDayIndex == null
-          ? state.horizon - 1
-          : Math.min(state.forecastDayIndex, state.horizon - 1);
+      state.forecastDayIndex = 0;
       syncHorizonPills();
       renderMapDock();
     });
