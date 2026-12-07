@@ -11,7 +11,6 @@ export const LAYERS = [
   { id: 'besmettingen', label: 'Besmettingen', unit: '', shortLabel: 'Besmettingen' },
   { id: 'rgetal', label: 'R-getal', unit: '', shortLabel: 'R-getal' },
   { id: 'vaccin', label: 'Vaccinatiegraad', unit: '%', shortLabel: 'Vaccinatie' },
-  { id: 'rioolwater', label: 'Rioolwater', unit: '×10¹²', shortLabel: 'Rioolwater' },
 ];
 
 /* Kleuren en drempels per laag, gedeeld door de kaart,
@@ -34,12 +33,6 @@ export const LAYER_STYLES = {
     unit: '% gevaccineerd',
     colors: { laag: '#b8a8ea', matig: '#9b7fe0', hoog: '#7b61c9' },
     labels: { laag: '< 74%', matig: '74 \u2013 79%', hoog: '\u2265 80%' },
-  },
-  rioolwater: {
-    upIsBad: true,
-    unit: '×10¹² virusdeeltjes',
-    colors: { laag: '#5bb3d1', matig: '#e9b44c', hoog: '#ff7a4d' },
-    labels: { laag: '< 3,0', matig: '3,0 \u2013 4,4', hoog: '\u2265 4,5' },
   },
 };
 
@@ -89,7 +82,7 @@ export const PROVINCES = [
     paths: [
       'M 308 51 L 314 64 L 332 79 L 324 111 L 315 104 L 294 91 L 280 82 L 268 55 Z',
     ],
-    base: { besmettingen: 118, rgetal: 1.09, vaccin: 79, rioolwater: 2.6 },
+    base: { besmettingen: 118, rgetal: 1.09, vaccin: 79 },
     growth: 1.08,
   },
   {
@@ -105,7 +98,7 @@ export const PROVINCES = [
       'M 228 62 L 243 59 L 244 63 L 229 66 Z',
       'M 253 56 L 265 53 L 266 57 L 254 59 Z',
     ],
-    base: { besmettingen: 94, rgetal: 1.04, vaccin: 81, rioolwater: 2.1 },
+    base: { besmettingen: 94, rgetal: 1.04, vaccin: 81 },
     growth: 1.04,
   },
   {
@@ -117,7 +110,7 @@ export const PROVINCES = [
     paths: [
       'M 280 82 L 294 91 L 315 104 L 324 111 L 322 122 L 302 133 L 268 130 L 261 120 L 255 114 L 272 100 Z',
     ],
-    base: { besmettingen: 102, rgetal: 1.06, vaccin: 82, rioolwater: 2.3 },
+    base: { besmettingen: 102, rgetal: 1.06, vaccin: 82 },
     growth: 1.05,
   },
   {
@@ -129,7 +122,7 @@ export const PROVINCES = [
     paths: [
       'M 252 121 L 255 114 L 261 120 L 268 130 L 302 133 L 302 142 L 322 161 L 317 179 L 301 185 L 265 174 L 255 155 L 245 154 L 245 138 Z',
     ],
-    base: { besmettingen: 136, rgetal: 1.15, vaccin: 76, rioolwater: 3.1 },
+    base: { besmettingen: 136, rgetal: 1.15, vaccin: 76 },
     growth: 1.13,
   },
   {
@@ -141,7 +134,7 @@ export const PROVINCES = [
     paths: [
       'M 237 114 L 252 121 L 245 138 L 245 154 L 231 164 L 221 176 L 205 167 L 203 154 L 222 136 L 235 135 Z',
     ],
-    base: { besmettingen: 148, rgetal: 1.19, vaccin: 71, rioolwater: 3.5 },
+    base: { besmettingen: 148, rgetal: 1.19, vaccin: 71 },
     growth: 1.16,
   },
   {
@@ -153,7 +146,7 @@ export const PROVINCES = [
     paths: [
       'M 245 154 L 255 155 L 265 174 L 301 185 L 306 204 L 262 216 L 252 225 L 230 222 L 207 221 L 190 218 L 206 205 L 227 198 L 218 185 L 221 176 L 231 164 Z',
     ],
-    base: { besmettingen: 144, rgetal: 1.16, vaccin: 77, rioolwater: 3.3 },
+    base: { besmettingen: 144, rgetal: 1.16, vaccin: 77 },
     growth: 1.14,
   },
   {
@@ -165,7 +158,7 @@ export const PROVINCES = [
     paths: [
       'M 200 166 L 221 176 L 218 185 L 227 198 L 206 205 L 197 202 L 184 192 L 182 178 L 190 171 Z',
     ],
-    base: { besmettingen: 176, rgetal: 1.24, vaccin: 83, rioolwater: 4.1 },
+    base: { besmettingen: 176, rgetal: 1.24, vaccin: 83 },
     growth: 1.2,
   },
   {
@@ -178,7 +171,7 @@ export const PROVINCES = [
       'M 177 102 L 194 105 L 211 128 L 196 135 L 197 150 L 192 163 L 200 166 L 190 171 L 182 178 L 173 181 L 163 171 L 165 153 L 168 137 L 171 121 Z',
       'M 175 97 L 179 86 L 188 82 L 185 95 Z',
     ],
-    base: { besmettingen: 192, rgetal: 1.28, vaccin: 80, rioolwater: 4.6 },
+    base: { besmettingen: 192, rgetal: 1.28, vaccin: 80 },
     growth: 1.22,
   },
   {
@@ -190,7 +183,7 @@ export const PROVINCES = [
     paths: [
       'M 163 171 L 173 181 L 182 178 L 184 192 L 197 202 L 206 205 L 190 218 L 182 222 L 167 231 L 156 232 L 142 222 L 120 218 L 137 202 L 146 189 L 154 179 Z',
     ],
-    base: { besmettingen: 188, rgetal: 1.26, vaccin: 75, rioolwater: 4.4 },
+    base: { besmettingen: 188, rgetal: 1.26, vaccin: 75 },
     growth: 1.21,
   },
   {
@@ -204,7 +197,7 @@ export const PROVINCES = [
       'M 93 249 L 101 244 L 125 243 L 142 249 L 145 258 L 128 257 L 100 257 Z',
       'M 89 265 L 115 264 L 139 267 L 132 277 L 117 281 L 90 271 Z',
     ],
-    base: { besmettingen: 86, rgetal: 0.96, vaccin: 72, rioolwater: 1.8 },
+    base: { besmettingen: 86, rgetal: 0.96, vaccin: 72 },
     growth: 0.98,
   },
   {
@@ -216,7 +209,7 @@ export const PROVINCES = [
     paths: [
       'M 156 232 L 167 231 L 182 222 L 190 218 L 207 221 L 230 222 L 252 225 L 254 231 L 255 244 L 244 262 L 230 280 L 221 273 L 201 268 L 188 258 L 170 257 L 157 255 L 151 266 L 145 258 L 145 240 Z',
     ],
-    base: { besmettingen: 168, rgetal: 1.21, vaccin: 78, rioolwater: 3.9 },
+    base: { besmettingen: 168, rgetal: 1.21, vaccin: 78 },
     growth: 1.18,
   },
   {
@@ -228,7 +221,7 @@ export const PROVINCES = [
     paths: [
       'M 254 231 L 269 265 L 262 286 L 249 301 L 261 318 L 257 329 L 237 327 L 233 319 L 243 295 L 230 280 L 244 262 L 255 244 Z',
     ],
-    base: { besmettingen: 152, rgetal: 1.17, vaccin: 79, rioolwater: 3.4 },
+    base: { besmettingen: 152, rgetal: 1.17, vaccin: 79 },
     growth: 1.15,
   },
 ];
@@ -288,13 +281,7 @@ export function getProvinceMetric(provinceId, layerId) {
     };
   }
 
-  const value = Number(province.base.rioolwater.toFixed(1));
-  return {
-    value,
-    formatted: `${value.toFixed(1).replace('.', ',')} ×10¹²`,
-    intensity: Math.min(1, value / 7),
-    level: value >= 4.5 ? 'hoog' : value >= 3.0 ? 'matig' : 'laag',
-  };
+  return null;
 }
 
 export function getNationalSummary(layerId) {
@@ -321,8 +308,7 @@ export function getNationalSummary(layerId) {
     const rounded = Math.round(avg);
     return { label: 'Nederland', value: rounded, formatted: `${rounded}%` };
   }
-  const rounded = Number(avg.toFixed(1));
-  return { label: 'Nederland', value: rounded, formatted: `${rounded.toFixed(1).replace('.', ',')} ×10¹²` };
+  return { label: 'Nederland', value: 0, formatted: '\u2014' };
 }
 
 export function getRadarBlobs(layerId) {
@@ -347,7 +333,7 @@ export function getLayerConfig(layerId) {
 
 /* ---------- Projectie voor echte GeoJSON-data (PDOK/CBS 2025) ---------- */
 /* Equirectangular projectie gecentreerd op Nederland.                     */
-/* Wordt gebruikt door nl-map.js om WGS84-coördinaten (lng, lat) naar     */
+/* Wordt gebruikt door nl-map.js om WGS84-co\u00f6rdinaten (lng, lat) naar     */
 /* SVG-punten in de bestaande viewBox (400x360) om te zetten.             */
 export const PROJECTION = {
   centerLng: 5.29294,
@@ -360,7 +346,7 @@ export const PROJECTION = {
 };
 
 /**
- * Projecteer een WGS84-coördinaat (lng, lat) naar SVG (x, y) in MAP_VIEWBOX.
+ * Projecteer een WGS84-co\u00f6rdinaat (lng, lat) naar SVG (x, y) in MAP_VIEWBOX.
  * Equirectangular projectie op de breedtegraad van het centrum van Nederland.
  */
 export function projectLngLat(lng, lat) {
