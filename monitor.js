@@ -40,7 +40,7 @@ import {
     dagen: 30,
     metric: 'besmettingen',
     horizon: 7,
-    forecastDayIndex: null,
+    forecastDayIndex: 0,
     mapMode: 'historisch',
     pagina: 'p-menu',
     tabelSort: { key: 'cases7', dir: 'desc' },
