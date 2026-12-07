@@ -508,10 +508,6 @@ import {
         grad.addColorStop(0, `rgba(165, 139, 240, ${0.42 * blob.intensity})`);
         grad.addColorStop(0.55, `rgba(123, 97, 201, ${0.24 * blob.intensity})`);
         grad.addColorStop(1, 'rgba(123, 97, 201, 0)');
-      } else if (state.layerId === 'rioolwater') {
-        grad.addColorStop(0, `rgba(255, 198, 72, ${0.45 * blob.intensity})`);
-        grad.addColorStop(0.5, `rgba(102, 187, 255, ${0.32 * blob.intensity})`);
-        grad.addColorStop(1, 'rgba(102, 187, 255, 0)');
       } else if (state.layerId === 'rgetal') {
         grad.addColorStop(0, `rgba(255, 112, 67, ${0.48 * blob.intensity})`);
         grad.addColorStop(0.5, `rgba(255, 183, 77, ${0.28 * blob.intensity})`);
